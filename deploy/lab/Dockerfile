@@ -19,8 +19,9 @@ RUN go build -trimpath -ldflags="-s -w" -o /out/protocolx-lab ./cmd/protocolx-la
 
 FROM debian:trixie-slim
 # iproute2: ip, tc, ss, nstat · tcpdump: lab captures · procps: sysctl
+# util-linux: unshare, which gives sysctl writes a private, writable /proc
 RUN apt-get update \
- && apt-get install -y --no-install-recommends iproute2 tcpdump procps ca-certificates \
+ && apt-get install -y --no-install-recommends iproute2 tcpdump procps util-linux ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /out/ /usr/local/bin/
 ENV PX_LAB_ADDR=:7070 \

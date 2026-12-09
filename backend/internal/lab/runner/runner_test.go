@@ -308,7 +308,7 @@ func TestCongestionTCPVerifiesAlgorithm(t *testing.T) {
 	if res["algorithm"] != "bbr" || res["algorithmVerified"] != true {
 		t.Fatalf("%v %v", res["algorithm"], res["algorithmVerified"])
 	}
-	if !strings.Contains(ex.joined(), "netns exec px-srv @sysctl -w net.ipv4.tcp_congestion_control=bbr") {
+	if !strings.Contains(ex.joined(), "netns exec px-srv @unshare --mount --mount-proc @sysctl -w net.ipv4.tcp_congestion_control=bbr") {
 		t.Fatal("algorithm not set in server namespace")
 	}
 	series := res["series"].([]any)

@@ -92,7 +92,7 @@ Probes never run while a lab run is in progress; the cached result is returned i
 ## Safety model
 
 * **Typed, range-checked requests** (`internal/lab/spec`): every field has a bound, for example delay ≤ 2000 ms, loss ≤ 30 %, requests ≤ 2000, concurrency ≤ 64, duration ≤ 300 s. Unknown JSON fields are rejected.
-* **No shell, ever:** commands are argv slices. Tools (`ip`, `tc`, `ss`, `nstat`, `sysctl`, `tcpdump`) are resolved only from `/usr/sbin`, `/sbin`, `/usr/bin` and `/bin`, never from `PATH`. Device names must match `^px-…`, namespaces must match `^px-…`, and sysctls are limited to `net.*` with alphanumeric values.
+* **No shell, ever:** commands are argv slices. Tools (`ip`, `tc`, `ss`, `nstat`, `sysctl`, `tcpdump`, `unshare`) are resolved only from `/usr/sbin`, `/sbin`, `/usr/bin` and `/bin`, never from `PATH`. Device names must match `^px-…`, namespaces must match `^px-…`, and sysctls are limited to `net.*` with alphanumeric values.
 * **One run at a time** (global mutex), with a hard cap of 330 s per run. If the client disconnects, the run is cancelled.
 * **Always clean up:** the test server is stopped, then the namespaces are deleted, which also removes the veths and qdiscs. This happens in a `defer` on every exit path. At startup and shutdown the worker also sweeps any stale `px-*` namespaces.
 * **Lab traffic only:** clients only target `10.77.2.2:8443` inside the topology. External sites are never load-tested.

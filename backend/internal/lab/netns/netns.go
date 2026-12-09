@@ -97,6 +97,14 @@ func addr(ns, cidr, dev string) Cmd { return ipCmd("-n", ns, "addr", "add", cidr
 func up(ns, dev string) Cmd         { return ipCmd("-n", ns, "link", "set", dev, "up") }
 
 // SysctlCmd sets a sysctl inside a lab namespace via `ip netns exec`.
+//
+// Docker mounts /proc/sys read-only in containers that are not privileged,
+// and `ip netns exec` remounts /sys but not /proc, so a plain `sysctl -w`
+// fails there with "permission denied". unshare(1) gives the write a private
+// mount namespace with a fresh procfs, whose /proc/sys is writable. The key is
+// limited to net.*, which resolves to the px-* namespace's own value, and the
+// procfs goes away when sysctl exits. It needs CAP_SYS_ADMIN, which the worker
+// already has for `ip netns add`.
 func SysctlCmd(ns, key, value string) (Cmd, error) {
 	if !ValidNamespace(ns) {
 		return Cmd{}, fmt.Errorf("netns: invalid namespace %q", ns)
@@ -104,7 +112,7 @@ func SysctlCmd(ns, key, value string) (Cmd, error) {
 	if !regexp.MustCompile(`^net\.[a-z0-9_.]+$`).MatchString(key) || !regexp.MustCompile(`^[a-z0-9]{1,16}$`).MatchString(value) {
 		return Cmd{}, fmt.Errorf("netns: refusing sysctl %q=%q", key, value)
 	}
-	return Cmd{Tool: "ip", Args: []string{"netns", "exec", ns, "@sysctl", "-w", key + "=" + value}}, nil
+	return Cmd{Tool: "ip", Args: []string{"netns", "exec", ns, "@unshare", "--mount", "--mount-proc", "@sysctl", "-w", key + "=" + value}}, nil
 }
 
 // SetupCmds returns the ordered commands that build the topology.
