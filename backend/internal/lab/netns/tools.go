@@ -12,7 +12,7 @@ import (
 var toolDirs = []string{"/usr/sbin", "/sbin", "/usr/bin", "/bin"}
 
 // KnownTools are the only binaries the executor may start by name.
-var KnownTools = []string{"ip", "tc", "sysctl", "tcpdump", "nstat", "ss"}
+var KnownTools = []string{"ip", "tc", "sysctl", "tcpdump", "nstat", "ss", "unshare"}
 
 // ResolveTools returns absolute paths for every known tool that exists.
 func ResolveTools() map[string]string {

@@ -66,7 +66,7 @@ func TestSetupIncludesPathBOnlyWhenAsked(t *testing.T) {
 	if !strings.Contains(b, "rule add from 10.77.3.2 table 102") {
 		t.Fatal("missing policy rule for path B")
 	}
-	if !strings.Contains(a, "netns exec px-rtr @sysctl -w net.ipv4.ip_forward=1") {
+	if !strings.Contains(a, "netns exec px-rtr @unshare --mount --mount-proc @sysctl -w net.ipv4.ip_forward=1") {
 		t.Fatal("forwarding must be enabled inside px-rtr only")
 	}
 }
