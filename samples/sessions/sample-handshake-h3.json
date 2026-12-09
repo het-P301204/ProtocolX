@@ -1,0 +1,2446 @@
+{
+  "id": "sample-handshake-h3",
+  "mode": "h3",
+  "createdAt": "2026-12-08T19:39:36.465489Z",
+  "events": [
+    {
+      "id": "e0",
+      "t": 0.119459,
+      "protocol": "quic",
+      "type": "connection_started",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "local": {
+          "address_v4": {
+            "ip": "0.0.0.0",
+            "port": 64538
+          }
+        },
+        "remote": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 49867
+          }
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e1",
+      "t": 0.131917,
+      "protocol": "quic",
+      "type": "congestion_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "slow_start"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e2",
+      "t": 0.133584,
+      "protocol": "quic",
+      "type": "recovery_parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initial_congestion_window": 40960,
+        "initial_rtt": 100,
+        "reordering_threshold": 3,
+        "time_threshold": 1.125,
+        "timer_granularity": 1
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e3",
+      "t": 0.134167,
+      "protocol": "quic",
+      "type": "parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "ack_delay_exponent": 3,
+        "active_connection_id_limit": 4,
+        "disable_active_migration": false,
+        "initial_max_data": 786432,
+        "initial_max_stream_data_bidi_local": 524288,
+        "initial_max_stream_data_bidi_remote": 524288,
+        "initial_max_stream_data_uni": 524288,
+        "initial_max_streams_uni": 100,
+        "initial_source_connection_id": "",
+        "initiator": "local",
+        "max_ack_delay": 26,
+        "max_idle_timeout": 20000,
+        "max_udp_payload_size": 1452
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e4",
+      "t": 0.14225,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e5",
+      "t": 0.14233400000000002,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e6",
+      "t": 0.300834,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "attempted"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e7",
+      "t": 0.312084,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 0,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "crypto",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "abfec105e9215ba39502faf2b3928a5b",
+      "detail": {
+        "datagram_payload_checksum": 2411714621
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e8",
+      "t": 0.315417,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 199.950375,
+        "event_type": "set",
+        "packet_number_space": "initial",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e9",
+      "t": 0.340709,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 1,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "crypto",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "abfec105e9215ba39502faf2b3928a5b",
+      "detail": {
+        "datagram_payload_checksum": 3859343074
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e10",
+      "t": 0.341375,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 199.996334,
+        "event_type": "set",
+        "packet_number_space": "initial",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e11",
+      "t": 0.41300000000000003,
+      "protocol": "quic",
+      "type": "congestion_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "slow_start"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e12",
+      "t": 0.415625,
+      "protocol": "quic",
+      "type": "recovery_parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initial_congestion_window": 40960,
+        "reordering_threshold": 3,
+        "time_threshold": 1.125,
+        "timer_granularity": 1
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e13",
+      "t": 0.417292,
+      "protocol": "quic",
+      "type": "parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "ack_delay_exponent": 3,
+        "active_connection_id_limit": 4,
+        "disable_active_migration": false,
+        "initial_max_data": 786432,
+        "initial_max_stream_data_bidi_local": 524288,
+        "initial_max_stream_data_bidi_remote": 524288,
+        "initial_max_stream_data_uni": 524288,
+        "initial_max_streams_bidi": 100,
+        "initial_max_streams_uni": 100,
+        "initial_source_connection_id": "f8e1afc0",
+        "initiator": "local",
+        "max_ack_delay": 26,
+        "max_idle_timeout": 30000,
+        "max_udp_payload_size": 1452,
+        "original_destination_connection_id": "abfec105e9215ba39502faf2b3928a5b",
+        "stateless_reset_token": "80c5d5b317c981ef9384312b56ace953"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e14",
+      "t": 0.42400000000000004,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e15",
+      "t": 0.425333,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e16",
+      "t": 0.442,
+      "protocol": "quic",
+      "type": "version_information",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "chosen_version": "1",
+        "server_versions": [
+          "1",
+          "6b3343cf"
+        ]
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e17",
+      "t": 0.448625,
+      "protocol": "quic",
+      "type": "connection_started",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "local": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 49867
+          }
+        },
+        "remote": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 64538
+          }
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e18",
+      "t": 0.448708,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "attempted"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e19",
+      "t": 0.632833,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e20",
+      "t": 0.636833,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e21",
+      "t": 0.6859999999999999,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_phase": 0,
+        "key_type": "server_1rtt_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e22",
+      "t": 0.6876249999999999,
+      "protocol": "quic",
+      "type": "parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "ack_delay_exponent": 3,
+        "active_connection_id_limit": 4,
+        "disable_active_migration": false,
+        "initial_max_data": 786432,
+        "initial_max_stream_data_bidi_local": 524288,
+        "initial_max_stream_data_bidi_remote": 524288,
+        "initial_max_stream_data_uni": 524288,
+        "initial_max_streams_uni": 100,
+        "initial_source_connection_id": "",
+        "initiator": "remote",
+        "max_ack_delay": 26,
+        "max_idle_timeout": 20000,
+        "max_udp_payload_size": 1452
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e23",
+      "t": 0.6922079999999999,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_started"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e24",
+      "t": 0.6967920000000001,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 0,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 3349667139
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e25",
+      "t": 0.6976249999999999,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 199.995542,
+        "event_type": "set",
+        "packet_number_space": "initial",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e26",
+      "t": 0.715667,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 1,
+      "packetType": "handshake",
+      "streamId": null,
+      "frames": [
+        "crypto"
+      ],
+      "size": 848,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 7708820
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e27",
+      "t": 0.717542,
+      "protocol": "quic",
+      "type": "stream_type_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initiator": "local",
+        "stream_id": 3,
+        "stream_type": "control"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e28",
+      "t": 0.717792,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 2,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "new_connection_id",
+        "new_connection_id",
+        "new_connection_id"
+      ],
+      "size": 91,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 7708820
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e29",
+      "t": 0.718,
+      "protocol": "quic",
+      "type": "frame_created",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "settings",
+          "raw": {
+            "length": 10
+          },
+          "settings": [
+            {
+              "name": "settings_max_field_section_size",
+              "value": 1048576
+            },
+            {
+              "name": "settings_enable_connect_protocol",
+              "value": 1
+            }
+          ]
+        },
+        "stream_id": 3
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e30",
+      "t": 0.7275830000000001,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 3,
+      "packetType": "1RTT",
+      "streamId": 3,
+      "frames": [
+        "stream"
+      ],
+      "size": 31,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 3352444078
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e31",
+      "t": 0.738542,
+      "protocol": "quic",
+      "type": "version_information",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "chosen_version": "1",
+        "client_versions": [
+          "1"
+        ]
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e32",
+      "t": 0.741709,
+      "protocol": "quic",
+      "type": "congestion_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "application_limited"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e33",
+      "t": 0.742459,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 1.38325,
+        "event_type": "set",
+        "packet_number_space": "initial",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e34",
+      "t": 0.849834,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e35",
+      "t": 0.852417,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e36",
+      "t": 0.8527089999999999,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_started"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e37",
+      "t": 0.853042,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 0,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 3349667139
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e38",
+      "t": 1.0030000000000001,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_phase": 0,
+        "key_type": "client_1rtt_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e39",
+      "t": 1.007292,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_phase": 0,
+        "key_type": "server_1rtt_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e40",
+      "t": 1.007584,
+      "protocol": "quic",
+      "type": "parameters_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "ack_delay_exponent": 3,
+        "active_connection_id_limit": 4,
+        "disable_active_migration": false,
+        "initial_max_data": 786432,
+        "initial_max_stream_data_bidi_local": 524288,
+        "initial_max_stream_data_bidi_remote": 524288,
+        "initial_max_stream_data_uni": 524288,
+        "initial_max_streams_bidi": 100,
+        "initial_max_streams_uni": 100,
+        "initial_source_connection_id": "f8e1afc0",
+        "initiator": "remote",
+        "max_ack_delay": 26,
+        "max_idle_timeout": 30000,
+        "max_udp_payload_size": 1452,
+        "original_destination_connection_id": "abfec105e9215ba39502faf2b3928a5b",
+        "stateless_reset_token": "80c5d5b317c981ef9384312b56ace953"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e41",
+      "t": 1.008084,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 1,
+      "packetType": "handshake",
+      "streamId": null,
+      "frames": [
+        "crypto"
+      ],
+      "size": 848,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 7708820
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e42",
+      "t": 1.008459,
+      "protocol": "quic",
+      "type": "alpn_information",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "chosen_alpn": {
+          "string_value": "h3"
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e43",
+      "t": 1.008542,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_complete"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e44",
+      "t": 1.0131670000000002,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 2,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "new_connection_id",
+        "new_connection_id",
+        "new_connection_id"
+      ],
+      "size": 91,
+      "connectionId": "",
+      "detail": {
+        "datagram_payload_checksum": 7708820
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e45",
+      "t": 1.016709,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 3,
+      "packetType": "1RTT",
+      "streamId": 3,
+      "frames": [
+        "stream"
+      ],
+      "size": 31,
+      "connectionId": "",
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e46",
+      "t": 1.0224170000000001,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 2,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "ack"
+      ],
+      "size": 1175,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 801290513
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e47",
+      "t": 1.022709,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 3,
+      "packetType": "handshake",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto"
+      ],
+      "size": 75,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 801290513
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e48",
+      "t": 1.022959,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 4,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "retire_connection_id"
+      ],
+      "size": 30,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 801290513
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e49",
+      "t": 1.0234590000000001,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 1.387458,
+        "event_type": "set",
+        "packet_number_space": "initial",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e50",
+      "t": 1.023917,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 1.387,
+        "event_type": "set",
+        "packet_number_space": "handshake",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e51",
+      "t": 1.024375,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e52",
+      "t": 1.0245,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e53",
+      "t": 1.035417,
+      "protocol": "quic",
+      "type": "stream_type_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initiator": "local",
+        "stream_id": 2,
+        "stream_type": "control"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e54",
+      "t": 1.035709,
+      "protocol": "quic",
+      "type": "frame_created",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "settings",
+          "raw": {
+            "length": 8
+          },
+          "settings": [
+            {
+              "name": "settings_max_field_section_size",
+              "value": 10485760
+            }
+          ]
+        },
+        "stream_id": 2
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e55",
+      "t": 1.042792,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 5,
+      "packetType": "1RTT",
+      "streamId": 2,
+      "frames": [
+        "stream"
+      ],
+      "size": 33,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 1540519653
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e56",
+      "t": 1.047334,
+      "protocol": "quic",
+      "type": "stream_type_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initiator": "remote",
+        "stream_id": 3,
+        "stream_type": "control"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e57",
+      "t": 1.0490840000000001,
+      "protocol": "quic",
+      "type": "frame_parsed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "settings",
+          "raw": {
+            "length": 9,
+            "payload_length": 7
+          },
+          "settings": [
+            {
+              "name": "settings_max_field_section_size",
+              "value": 1048576
+            },
+            {
+              "name": "settings_enable_connect_protocol",
+              "value": 1
+            }
+          ]
+        },
+        "stream_id": 3
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e58",
+      "t": 1.0500420000000001,
+      "protocol": "quic",
+      "type": "frame_created",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "headers",
+          "headers": [
+            {
+              "name": ":authority",
+              "value": "lab.protocolx.test:49867"
+            },
+            {
+              "name": ":method",
+              "value": "GET"
+            },
+            {
+              "name": ":path",
+              "value": "/payload?bytes=1024"
+            },
+            {
+              "name": ":scheme",
+              "value": "https"
+            },
+            {
+              "name": "user-agent",
+              "value": "ProtocolX/1 (+open-source protocol laboratory)"
+            }
+          ],
+          "raw": {
+            "length": 79,
+            "payload_length": 76
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e59",
+      "t": 1.061042,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 6,
+      "packetType": "1RTT",
+      "streamId": 0,
+      "frames": [
+        "stream"
+      ],
+      "size": 104,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 141128795
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e60",
+      "t": 1.1265420000000002,
+      "protocol": "quic",
+      "type": "congestion_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "application_limited"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e61",
+      "t": 1.128125,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 1.003833,
+        "event_type": "set",
+        "packet_number_space": "handshake",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e62",
+      "t": 1.132292,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e63",
+      "t": 1.132333,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_initial_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e64",
+      "t": 1.133167,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "event_type": "cancelled"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e65",
+      "t": 1.142417,
+      "protocol": "quic",
+      "type": "key_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_phase": 0,
+        "key_type": "client_1rtt_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e66",
+      "t": 1.1433330000000002,
+      "protocol": "quic",
+      "type": "alpn_information",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "chosen_alpn": {
+          "string_value": "h3"
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e67",
+      "t": 1.1435,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_complete"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e68",
+      "t": 1.143792,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 26.995208,
+        "event_type": "set",
+        "packet_number_space": "application_data",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e69",
+      "t": 1.143875,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e70",
+      "t": 1.1440000000000001,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e71",
+      "t": 1.144083,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_confirmed"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e72",
+      "t": 1.161958,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "event_type": "cancelled"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e73",
+      "t": 1.168958,
+      "protocol": "quic",
+      "type": "ecn_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "testing"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e74",
+      "t": 1.171708,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 4,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto",
+        "new_connection_id",
+        "new_token",
+        "handshake_done"
+      ],
+      "size": 345,
+      "connectionId": "",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e75",
+      "t": 1.1723750000000002,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 27.412125,
+        "event_type": "set",
+        "packet_number_space": "application_data",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e76",
+      "t": 1.178083,
+      "protocol": "quic",
+      "type": "stream_type_set",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "initiator": "remote",
+        "stream_id": 2,
+        "stream_type": "control"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e77",
+      "t": 1.179042,
+      "protocol": "quic",
+      "type": "frame_parsed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "settings",
+          "raw": {
+            "length": 7,
+            "payload_length": 5
+          },
+          "settings": [
+            {
+              "name": "settings_max_field_section_size",
+              "value": 10485760
+            }
+          ]
+        },
+        "stream_id": 2
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e78",
+      "t": 1.2095,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 1.170417,
+        "event_type": "set",
+        "packet_number_space": "handshake",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e79",
+      "t": 1.209792,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "event_type": "cancelled"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e80",
+      "t": 1.209875,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "client_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e81",
+      "t": 1.209917,
+      "protocol": "quic",
+      "type": "key_discarded",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "key_type": "server_handshake_secret",
+        "trigger": "tls"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e82",
+      "t": 1.21,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "handshake_confirmed"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e83",
+      "t": 1.214667,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 4,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto",
+        "new_connection_id",
+        "new_token",
+        "handshake_done"
+      ],
+      "size": 345,
+      "connectionId": "",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e84",
+      "t": 1.215292,
+      "protocol": "quic",
+      "type": "ecn_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "testing"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e85",
+      "t": 1.225,
+      "protocol": "quic",
+      "type": "frame_parsed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "headers",
+          "headers": [
+            {
+              "name": ":authority",
+              "value": "lab.protocolx.test:49867"
+            },
+            {
+              "name": ":method",
+              "value": "GET"
+            },
+            {
+              "name": ":path",
+              "value": "/payload?bytes=1024"
+            },
+            {
+              "name": ":scheme",
+              "value": "https"
+            },
+            {
+              "name": "user-agent",
+              "value": "ProtocolX/1 (+open-source protocol laboratory)"
+            }
+          ],
+          "raw": {
+            "length": 79,
+            "payload_length": 76
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e86",
+      "t": 1.237875,
+      "protocol": "quic",
+      "type": "frame_created",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "headers",
+          "headers": [
+            {
+              "name": ":status",
+              "value": "200"
+            },
+            {
+              "name": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "name": "content-length",
+              "value": "1024"
+            },
+            {
+              "name": "date",
+              "value": "Tue, 08 Dec 2026 19:39:36 GMT"
+            },
+            {
+              "name": "content-type",
+              "value": "application/octet-stream"
+            }
+          ],
+          "raw": {
+            "length": 54,
+            "payload_length": 52
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e87",
+      "t": 1.24025,
+      "protocol": "quic",
+      "type": "frame_created",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "data",
+          "raw": {
+            "length": 1027,
+            "payload_length": 1024
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e88",
+      "t": 1.2476669999999999,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 5,
+      "packetType": "1RTT",
+      "streamId": 0,
+      "frames": [
+        "stream"
+      ],
+      "size": 1102,
+      "connectionId": "",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e89",
+      "t": 1.2484169999999999,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 27.411875,
+        "event_type": "set",
+        "packet_number_space": "application_data",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e90",
+      "t": 1.277584,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 5,
+      "packetType": "1RTT",
+      "streamId": 0,
+      "frames": [
+        "stream"
+      ],
+      "size": 1102,
+      "connectionId": "",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e91",
+      "t": 1.2790839999999999,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 7,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "ack"
+      ],
+      "size": 31,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e92",
+      "t": 1.294084,
+      "protocol": "quic",
+      "type": "frame_parsed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "headers",
+          "headers": [
+            {
+              "name": ":status",
+              "value": "200"
+            },
+            {
+              "name": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "name": "content-length",
+              "value": "1024"
+            },
+            {
+              "name": "date",
+              "value": "Tue, 08 Dec 2026 19:39:36 GMT"
+            },
+            {
+              "name": "content-type",
+              "value": "application/octet-stream"
+            }
+          ],
+          "raw": {
+            "length": 54,
+            "payload_length": 52
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e93",
+      "t": 1.300084,
+      "protocol": "quic",
+      "type": "frame_parsed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "frame": {
+          "frame_type": "data",
+          "raw": {
+            "length": 1027,
+            "payload_length": 1024
+          }
+        },
+        "stream_id": 0
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e94",
+      "t": 1.308625,
+      "protocol": "quic",
+      "type": "connection_closed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "application_error": "unknown",
+        "error_code": 256,
+        "initiator": "local",
+        "reason": ""
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e95",
+      "t": 1.308709,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "closed"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e96",
+      "t": 1.309208,
+      "protocol": "quic",
+      "type": "ecn_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "capable"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e97",
+      "t": 1.309917,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "event_type": "cancelled"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e98",
+      "t": 1.311,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 8,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "connection_close"
+      ],
+      "size": 27,
+      "connectionId": "50ddc2c8",
+      "detail": {
+        "datagram_payload_checksum": 1928714610,
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e99",
+      "t": 1.312333,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 6,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "max_streams"
+      ],
+      "size": 22,
+      "connectionId": "",
+      "detail": {
+        "ecn": "ECT(0)"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e100",
+      "t": 1.312708,
+      "protocol": "quic",
+      "type": "loss_timer_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "delta": 27.369167,
+        "event_type": "set",
+        "packet_number_space": "application_data",
+        "timer_type": "pto"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e101",
+      "t": 1.393917,
+      "protocol": "quic",
+      "type": "connection_closed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "application_error": "unknown",
+        "error_code": 256,
+        "initiator": "remote",
+        "reason": ""
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e102",
+      "t": 1.3940000000000001,
+      "protocol": "quic",
+      "type": "connection_state_updated",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "new": "closed"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "server"
+    }
+  ],
+  "summary": {
+    "totalMs": 1.009666,
+    "flights": 4,
+    "packets": 15,
+    "bytes": 6572,
+    "negotiatedProtocol": "h3",
+    "tlsVersion": "TLS 1.3",
+    "group": "X25519MLKEM768",
+    "certAlgorithm": "ECDSA-SHA256 / ECDSA",
+    "resumed": false,
+    "timeToFirstRequestMs": 1.009666,
+    "timeToFirstResponseMs": 1.291833,
+    "observationPoint": "quic-go qlog at client and server, aligned on qlog reference_time (same host)"
+  },
+  "sources": [
+    "qlog"
+  ],
+  "notes": [
+    "QUIC packet payloads are encrypted on the wire; frame details come from endpoint qlog, not passive observation.",
+    "Long-header fields (packet type, version, connection IDs) are visible to a passive observer; frames are not."
+  ],
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

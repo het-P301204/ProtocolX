@@ -1,0 +1,15 @@
+# Optional override for the Full Lab on hosts where the default Docker AppArmor
+# profile (docker-default) denies the bind mount that `ip netns add` performs.
+# Symptom: GET /api/capabilities reports "netns" unavailable with a mount /
+# permission error, even though NET_ADMIN and SYS_ADMIN are granted.
+#
+#   docker compose -f docker-compose.yml -f deploy/compose.lab-apparmor.yml --profile lab up -d
+#
+# This removes AppArmor confinement from the lab worker ONLY. It does not make
+# the container privileged and does not add capabilities. Prefer a dedicated
+# Linux VM for the lab if you can; never use this on a shared host.
+services:
+  lab:
+    security_opt:
+      - "no-new-privileges:true"
+      - "apparmor=unconfined"

@@ -1,0 +1,654 @@
+{
+  "id": "sample-handshake-tcp-tls12",
+  "mode": "tcp-tls12",
+  "createdAt": "2026-12-08T19:39:36.460684Z",
+  "events": [
+    {
+      "id": "e0",
+      "t": 0.048584,
+      "protocol": "tcp",
+      "type": "syn",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "note": "connect() called; the kernel sends SYN"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "medium",
+      "visibility": "client"
+    },
+    {
+      "id": "e1",
+      "t": 0.205417,
+      "protocol": "tcp",
+      "type": "established",
+      "direction": "local",
+      "src": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "note": "connect() returned: SYN-ACK received and ACK sent (one round trip)"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "medium",
+      "visibility": "client"
+    },
+    {
+      "id": "e2",
+      "t": 0.232417,
+      "protocol": "tls",
+      "type": "client_hello",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "client_hello"
+      ],
+      "size": 249,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "hello": {
+          "kind": "client_hello",
+          "sni": "lab.protocolx.test",
+          "alpn": [
+            "http/1.1"
+          ],
+          "supportedVersions": [
+            "TLS 1.2"
+          ],
+          "groups": [
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
+          "hasECH": false
+        },
+        "recordVersion": "TLS 1.0"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e3",
+      "t": 0.245625,
+      "protocol": "tcp",
+      "type": "accepted",
+      "direction": "local",
+      "src": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "note": "accept() returned on the server"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "medium",
+      "visibility": "server"
+    },
+    {
+      "id": "e4",
+      "t": 0.444959,
+      "protocol": "tls",
+      "type": "server_sent_server_hello",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_hello"
+      ],
+      "size": 83,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "hello": {
+          "kind": "server_hello",
+          "cipherSuite": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+          "hasECH": false,
+          "selectedVersion": "TLS 1.2"
+        },
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e5",
+      "t": 0.444959,
+      "protocol": "tls",
+      "type": "server_sent_certificate",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "certificate"
+      ],
+      "size": 581,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e6",
+      "t": 0.444959,
+      "protocol": "tls",
+      "type": "server_sent_server_key_exchange",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_key_exchange"
+      ],
+      "size": 119,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e7",
+      "t": 0.444959,
+      "protocol": "tls",
+      "type": "server_sent_server_hello_done",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_hello_done"
+      ],
+      "size": 9,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e8",
+      "t": 0.4835,
+      "protocol": "tls",
+      "type": "server_hello",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_hello"
+      ],
+      "size": 83,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "hello": {
+          "kind": "server_hello",
+          "cipherSuite": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+          "hasECH": false,
+          "selectedVersion": "TLS 1.2"
+        },
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e9",
+      "t": 0.4835,
+      "protocol": "tls",
+      "type": "certificate",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "certificate"
+      ],
+      "size": 581,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e10",
+      "t": 0.494334,
+      "protocol": "tls",
+      "type": "server_key_exchange",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_key_exchange"
+      ],
+      "size": 119,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e11",
+      "t": 0.494334,
+      "protocol": "tls",
+      "type": "server_hello_done",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_hello_done"
+      ],
+      "size": 9,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e12",
+      "t": 0.793959,
+      "protocol": "tls",
+      "type": "client_key_exchange",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "client_key_exchange"
+      ],
+      "size": 42,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e13",
+      "t": 0.793959,
+      "protocol": "tls",
+      "type": "change_cipher_spec",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 6,
+      "connectionId": null,
+      "detail": {
+        "contentType": "change_cipher_spec",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e14",
+      "t": 0.793959,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 45,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e15",
+      "t": 0.881584,
+      "protocol": "tls",
+      "type": "server_sent_change_cipher_spec",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 6,
+      "connectionId": null,
+      "detail": {
+        "contentType": "change_cipher_spec",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e16",
+      "t": 0.881584,
+      "protocol": "tls",
+      "type": "server_sent_encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 45,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e17",
+      "t": 0.916834,
+      "protocol": "tls",
+      "type": "change_cipher_spec",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 6,
+      "connectionId": null,
+      "detail": {
+        "contentType": "change_cipher_spec",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e18",
+      "t": 0.916834,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 45,
+      "connectionId": null,
+      "detail": {
+        "contentType": "handshake",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e19",
+      "t": 0.999875,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 171,
+      "connectionId": null,
+      "detail": {
+        "contentType": "application_data",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e20",
+      "t": 1.064375,
+      "protocol": "tls",
+      "type": "server_sent_encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 1208,
+      "connectionId": null,
+      "detail": {
+        "contentType": "application_data",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e21",
+      "t": 1.06725,
+      "protocol": "tls",
+      "type": "server_sent_encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 67,
+      "connectionId": null,
+      "detail": {
+        "contentType": "application_data",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e22",
+      "t": 1.080167,
+      "protocol": "tls",
+      "type": "server_sent_alert",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 31,
+      "connectionId": null,
+      "detail": {
+        "contentType": "alert",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "endpoint-telemetry",
+      "confidence": "high",
+      "visibility": "server"
+    },
+    {
+      "id": "e23",
+      "t": 1.105709,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 1208,
+      "connectionId": null,
+      "detail": {
+        "contentType": "application_data",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e24",
+      "t": 1.105709,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 67,
+      "connectionId": null,
+      "detail": {
+        "contentType": "application_data",
+        "note": "opaque to a passive observer",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e25",
+      "t": 1.125209,
+      "protocol": "tls",
+      "type": "alert",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 31,
+      "connectionId": null,
+      "detail": {
+        "contentType": "alert",
+        "recordVersion": "TLS 1.2"
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    }
+  ],
+  "summary": {
+    "totalMs": 0.951291,
+    "flights": 5,
+    "packets": null,
+    "bytes": 1356,
+    "negotiatedProtocol": "http/1.1",
+    "tlsVersion": "TLS 1.2",
+    "group": "X25519",
+    "certAlgorithm": "ECDSA-SHA256 / ECDSA",
+    "resumed": false,
+    "timeToFirstRequestMs": 0.945,
+    "timeToFirstResponseMs": 1.05875,
+    "observationPoint": "client and server sockets in one process (shared monotonic clock)"
+  },
+  "sources": [
+    "endpoint-telemetry",
+    "observed"
+  ],
+  "notes": [
+    "TCP segments are not observable from user space in the Core profile; packet counts are null. Run in the Full Lab profile for pcap evidence.",
+    "Encrypted TLS records are shown as opaque; their contents are labelled only from endpoint knowledge."
+  ],
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

@@ -1,0 +1,158 @@
+# ProtocolX — run ONE profile at a time:
+#
+#   docker compose --profile core up -d --build   # Profile A: Core (any OS)
+#   docker compose --profile lab  up -d --build   # Profile B: Full Lab (Linux host or Linux VM)
+#   docker compose --profile demo up -d --build   # Profile C: Restricted Demo (prerecorded data, allowlisted scans)
+#
+# Then open http://localhost:3000. All ports bind to 127.0.0.1 only; this file
+# is for local use and is not a production internet deployment.
+#
+# Security posture:
+#   * No container is privileged, none uses host networking, and the Docker
+#     socket is never mounted.
+#   * api and web drop every capability. Only the lab worker adds NET_ADMIN,
+#     NET_RAW and SYS_ADMIN (needed for network namespaces, netem and tcpdump),
+#     and it sits on an internal-only network with no published port.
+#   * The lab CA lives in a volume and is never installed into any trust store.
+
+name: protocolx
+
+x-hardening: &hardening
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+x-api: &api
+  <<: *hardening
+  build:
+    context: .
+    dockerfile: deploy/api/Dockerfile
+  image: protocolx-api:local
+  read_only: true
+  tmpfs: [/tmp]
+  volumes:
+    - api-data:/data
+
+x-api-env: &api-env
+  PX_API_ADDR: ":8080"
+  PX_CERT_DIR: /data/certs
+  PX_SAMPLES_DIR: /samples
+  PX_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+  PX_WT_ADDR: ":4433"
+  PX_WT_PUBLIC_HOST: "127.0.0.1" # browsers may resolve "localhost" to ::1 for QUIC; the UDP port is published on IPv4 only
+  PX_LOG_LEVEL: ${PX_LOG_LEVEL:-info}
+
+x-db-url: &db-url postgres://protocolx:${POSTGRES_PASSWORD:-protocolx-local}@postgres:5432/protocolx?sslmode=disable
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    profiles: [core, lab]
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: protocolx
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-protocolx-local}
+      POSTGRES_DB: protocolx
+    volumes:
+      - pg-data:/var/lib/postgresql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U protocolx -d protocolx"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # ---------------------------------------------------------------- Profile A
+  api:
+    <<: *api
+    profiles: [core]
+    environment:
+      <<: *api-env
+      PX_PROFILE: core
+      PX_DATABASE_URL: *db-url
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks:
+      backend: { aliases: [api] }
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:4433:4433/udp" # WebTransport playground (HTTP/3)
+
+  # ---------------------------------------------------------------- Profile B
+  api-lab:
+    <<: *api
+    profiles: [lab]
+    environment:
+      <<: *api-env
+      PX_PROFILE: lab
+      PX_DATABASE_URL: *db-url
+      PX_LAB_URL: http://lab:7070
+      PX_LAB_TOKEN: ${PX_LAB_TOKEN:-}
+    depends_on:
+      postgres: { condition: service_healthy }
+      lab: { condition: service_started }
+    networks:
+      backend: { aliases: [api] }
+      labnet: {}
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:4433:4433/udp"
+
+  lab:
+    build:
+      context: .
+      dockerfile: deploy/lab/Dockerfile
+    image: protocolx-lab:local
+    profiles: [lab]
+    restart: unless-stopped
+    # Root inside the container with ONLY these capabilities; see deploy/lab/Dockerfile.
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+    security_opt: ["no-new-privileges:true"]
+    # On hosts whose AppArmor profile blocks the bind mount used by
+    # `ip netns add`, see deploy/compose.lab-apparmor.yml and docs/LAB.md.
+    environment:
+      PX_LAB_ADDR: ":7070"
+      PX_LAB_TOKEN: ${PX_LAB_TOKEN:-}
+    volumes:
+      - lab-data:/data
+    networks: [labnet] # internal only — port 7070 is never published
+
+  # ---------------------------------------------------------------- Profile C
+  api-demo:
+    <<: *api
+    profiles: [demo]
+    environment:
+      <<: *api-env
+      PX_PROFILE: demo
+      PX_WT_ADDR: "off"
+      PX_DEMO_HOSTS: ${PX_DEMO_HOSTS:-cloudflare.com,google.com,wikipedia.org,github.com,mozilla.org}
+    networks:
+      backend: { aliases: [api] }
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # ---------------------------------------------------------------- web UI
+  web:
+    <<: *hardening
+    build:
+      context: ./frontend
+      args:
+        PX_API_INTERNAL_URL: http://api:8080
+    image: protocolx-web:local
+    profiles: [core, lab, demo]
+    tmpfs: [/tmp]
+    networks: [backend]
+    ports:
+      - "127.0.0.1:3000:3000"
+
+networks:
+  backend: {}
+  labnet:
+    internal: true
+
+volumes:
+  pg-data: {}
+  api-data: {}
+  lab-data: {}

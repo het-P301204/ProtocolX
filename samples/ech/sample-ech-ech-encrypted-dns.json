@@ -1,0 +1,417 @@
+{
+  "id": "sample-ech-ech-encrypted-dns",
+  "mode": "ech-encrypted-dns",
+  "states": [
+    "config_discovered",
+    "config_valid",
+    "offered",
+    "accepted"
+  ],
+  "echOffered": true,
+  "echAccepted": true,
+  "outerSNI": "public.protocolx.test",
+  "innerSNI": "secret.protocolx.test",
+  "dnsTransport": "doh",
+  "dnsQueryVisible": false,
+  "observations": [
+    {
+      "field": "Destination IP address",
+      "visibility": "visible",
+      "value": "127.0.0.1 (lab)",
+      "explanation": "IP headers are never encrypted by TLS or ECH."
+    },
+    {
+      "field": "Source IP address",
+      "visibility": "visible",
+      "value": "127.0.0.1 (lab)",
+      "explanation": "Required for routing replies."
+    },
+    {
+      "field": "Destination port",
+      "visibility": "visible",
+      "value": "TCP 443-equivalent lab port",
+      "explanation": "Transport headers are not encrypted."
+    },
+    {
+      "field": "Outer server name (SNI)",
+      "visibility": "visible",
+      "value": "public.protocolx.test",
+      "explanation": "Read directly from the plaintext ClientHello captured on the wire."
+    },
+    {
+      "field": "Intended hostname",
+      "visibility": "encrypted",
+      "value": null,
+      "explanation": "Carried only in the encrypted inner ClientHello; the server confirmed ECH acceptance."
+    },
+    {
+      "field": "DNS queries",
+      "visibility": "encrypted",
+      "value": null,
+      "explanation": "Query carried inside DOH (TLS). The resolver itself still sees the name."
+    },
+    {
+      "field": "Packet sizes",
+      "visibility": "visible",
+      "value": null,
+      "explanation": "Record lengths are in plaintext record headers; ECH padding reduces but does not remove size signals."
+    },
+    {
+      "field": "Packet timing",
+      "visibility": "visible",
+      "value": null,
+      "explanation": "Arrival times are always observable."
+    },
+    {
+      "field": "Traffic volume",
+      "visibility": "visible",
+      "value": null,
+      "explanation": "Total bytes transferred can be measured by any on-path observer."
+    },
+    {
+      "field": "TLS version indicators",
+      "visibility": "visible",
+      "value": null,
+      "explanation": "supported_versions in the (outer) ClientHello and ServerHello are plaintext."
+    },
+    {
+      "field": "Observable handshake information",
+      "visibility": "visible",
+      "value": "ALPN [http/1.1], groups [X25519MLKEM768 SecP256r1MLKEM768 SecP384r1MLKEM1024 x25519 secp256r1 secp384r1 secp521r1], ECH extension true",
+      "explanation": "Outer ClientHello fields. With ECH, the inner ALPN and other inner fields are encrypted."
+    },
+    {
+      "field": "Server certificate",
+      "visibility": "encrypted",
+      "value": null,
+      "explanation": "In TLS 1.3 the Certificate message is encrypted."
+    },
+    {
+      "field": "Encrypted application content",
+      "visibility": "encrypted",
+      "value": null,
+      "explanation": "HTTP requests and responses are inside TLS application_data records."
+    },
+    {
+      "field": "Visited site (inference)",
+      "visibility": "inferable",
+      "value": null,
+      "explanation": "Destination IP, timing and volume can still allow inference, especially for sites with dedicated IPs."
+    }
+  ],
+  "events": [
+    {
+      "id": "e0",
+      "t": 0,
+      "protocol": "dns",
+      "type": "query_https",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "resolver",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "durationMs": 0.709,
+        "transport": "doh"
+      },
+      "evidence": "dns",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "e1",
+      "t": 1.005,
+      "protocol": "tls",
+      "type": "client_hello",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "client_hello"
+      ],
+      "size": 1681,
+      "connectionId": null,
+      "detail": {
+        "hello": {
+          "kind": "client_hello",
+          "sni": "public.protocolx.test",
+          "alpn": [
+            "http/1.1"
+          ],
+          "supportedVersions": [
+            "TLS 1.3"
+          ],
+          "groups": [
+            "X25519MLKEM768",
+            "SecP256r1MLKEM768",
+            "SecP384r1MLKEM1024",
+            "x25519",
+            "secp256r1",
+            "secp384r1",
+            "secp521r1"
+          ],
+          "keyShares": [
+            "X25519MLKEM768 (1216 bytes)",
+            "x25519 (32 bytes)"
+          ],
+          "hasECH": true,
+          "echType": "outer"
+        }
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e2",
+      "t": 1.291,
+      "protocol": "tls",
+      "type": "server_hello",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": [
+        "server_hello"
+      ],
+      "size": 1215,
+      "connectionId": null,
+      "detail": {
+        "hello": {
+          "kind": "server_hello",
+          "cipherSuite": "TLS_AES_128_GCM_SHA256",
+          "hasECH": false,
+          "selectedVersion": "TLS 1.3",
+          "selectedGroup": "X25519MLKEM768"
+        }
+      },
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e3",
+      "t": 1.292,
+      "protocol": "tls",
+      "type": "change_cipher_spec",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 6,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e4",
+      "t": 1.292,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 47,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e5",
+      "t": 1.292,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 601,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e6",
+      "t": 1.408,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 101,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e7",
+      "t": 1.408,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 58,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e8",
+      "t": 1.536,
+      "protocol": "tls",
+      "type": "change_cipher_spec",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 6,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e9",
+      "t": 1.536,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 58,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e10",
+      "t": 1.54,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 94,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e11",
+      "t": 1.575,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 195,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    },
+    {
+      "id": "e12",
+      "t": 1.587,
+      "protocol": "tls",
+      "type": "encrypted_record",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": 24,
+      "connectionId": null,
+      "evidence": "observed",
+      "confidence": "high",
+      "visibility": "passive"
+    }
+  ],
+  "evidence": "controlled laboratory: client socket bytes, lab DNS server wire capture, crypto/tls endpoint state",
+  "limitations": [
+    "Single-host laboratory: the observer view is derived from bytes captured at the client socket and the lab DNS server, not from a separate tap device.",
+    "ECH protects the inner ClientHello (including the intended server name); it does not hide IP addresses, ports, timing, packet sizes or traffic volume.",
+    "Encrypted DNS hides queries from on-path observers but the selected resolver still sees every query.",
+    "Results apply to the ProtocolX lab client and server (Go crypto/tls); other implementations may behave differently."
+  ],
+  "createdAt": "2026-12-08T19:39:36.597459Z",
+  "clientHello": {
+    "kind": "client_hello",
+    "sni": "public.protocolx.test",
+    "alpn": [
+      "http/1.1"
+    ],
+    "supportedVersions": [
+      "TLS 1.3"
+    ],
+    "groups": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024",
+      "x25519",
+      "secp256r1",
+      "secp384r1",
+      "secp521r1"
+    ],
+    "keyShares": [
+      "X25519MLKEM768 (1216 bytes)",
+      "x25519 (32 bytes)"
+    ],
+    "hasECH": true,
+    "echType": "outer"
+  },
+  "serverSawSNI": "secret.protocolx.test",
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

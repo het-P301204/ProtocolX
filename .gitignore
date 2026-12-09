@@ -1,0 +1,27 @@
+# Go
+/backend/bin/
+*.test
+*.out
+coverage.*
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/
+
+# Local data, keys and captures (the lab CA is generated at runtime, never committed)
+.env
+/.data/
+*.pem
+*.key
+*.pcap
+*.pcapng
+*.sqlog
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,9 @@
+ProtocolX — Engineering the Next Internet
+Copyright 2026 The ProtocolX contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It builds on open-source components, including quic-go and webtransport-go
+(MIT), miekg/dns (BSD-3-Clause), gopacket (BSD-3-Clause), pgx (MIT),
+Next.js and React (MIT), Recharts (MIT), D3 (ISC) and React Flow (MIT). Their
+licenses are included with their source distributions.

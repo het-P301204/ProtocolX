@@ -1,0 +1,770 @@
+{
+  "id": "sample-bench-loopback-small",
+  "request": {
+    "protocols": [
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "scenario": "small",
+    "iterations": 30,
+    "warmup": 3,
+    "concurrency": 1,
+    "payloadBytes": 1024,
+    "reuseConnections": false,
+    "order": "alternate"
+  },
+  "startedAt": "2026-12-08T19:39:39.546006Z",
+  "finishedAt": "2026-12-08T19:39:39.646965Z",
+  "environment": {
+    "goVersion": "go1.27.4",
+    "os": "darwin",
+    "arch": "arm64",
+    "quicGo": "v0.66.0",
+    "hostname": "sample-host",
+    "profile": "core",
+    "network": "loopback",
+    "impairment": null
+  },
+  "protocols": [
+    {
+      "protocol": "h1",
+      "negotiated": "HTTP/1.1",
+      "fallbackCount": 0,
+      "samples": 30,
+      "success": 30,
+      "failed": 0,
+      "connect": {
+        "n": 30,
+        "min": 0.06,
+        "max": 0.179833,
+        "mean": 0.09639166666666667,
+        "median": 0.0899375,
+        "stddev": 0.027079816042941292,
+        "p50": 0.0899375,
+        "p90": 0.12654970000000001,
+        "p95": 0.13510435,
+        "p99": null
+      },
+      "tls": {
+        "n": 30,
+        "min": 0.523667,
+        "max": 1.0515,
+        "mean": 0.6212556000000001,
+        "median": 0.569229,
+        "stddev": 0.13927111574306153,
+        "p50": 0.569229,
+        "p90": 0.8001753,
+        "p95": 0.9621249999999999,
+        "p99": null
+      },
+      "ttfb": {
+        "n": 30,
+        "min": 0.671,
+        "max": 1.323916,
+        "mean": 0.8238861333333335,
+        "median": 0.749729,
+        "stddev": 0.17779680143330093,
+        "p50": 0.749729,
+        "p90": 1.0904419,
+        "p95": 1.2582771499999998,
+        "p99": null
+      },
+      "total": {
+        "n": 30,
+        "min": 0.686875,
+        "max": 1.344583,
+        "mean": 0.8421000999999999,
+        "median": 0.7667710000000001,
+        "stddev": 0.18161747530651834,
+        "p50": 0.7667710000000001,
+        "p90": 1.1114172,
+        "p95": 1.2921059499999998,
+        "p99": null
+      },
+      "throughputBps": 9557794.49691781,
+      "requestsPerSec": 1166.7229610495374,
+      "bytes": 30720,
+      "reusedConnections": 0,
+      "cpuMs": 32.821,
+      "memBytes": 4680144,
+      "raw": [
+        {
+          "i": 0,
+          "totalMs": 0.937125,
+          "ttfbMs": 0.91475,
+          "ok": true
+        },
+        {
+          "i": 1,
+          "totalMs": 0.817709,
+          "ttfbMs": 0.796625,
+          "ok": true
+        },
+        {
+          "i": 2,
+          "totalMs": 0.826458,
+          "ttfbMs": 0.804417,
+          "ok": true
+        },
+        {
+          "i": 3,
+          "totalMs": 0.714292,
+          "ttfbMs": 0.704625,
+          "ok": true
+        },
+        {
+          "i": 4,
+          "totalMs": 1.096334,
+          "ttfbMs": 1.076792,
+          "ok": true
+        },
+        {
+          "i": 5,
+          "totalMs": 0.774458,
+          "ttfbMs": 0.754333,
+          "ok": true
+        },
+        {
+          "i": 6,
+          "totalMs": 0.74075,
+          "ttfbMs": 0.723042,
+          "ok": true
+        },
+        {
+          "i": 7,
+          "totalMs": 0.877958,
+          "ttfbMs": 0.861541,
+          "ok": true
+        },
+        {
+          "i": 8,
+          "totalMs": 0.735375,
+          "ttfbMs": 0.720083,
+          "ok": true
+        },
+        {
+          "i": 9,
+          "totalMs": 0.786708,
+          "ttfbMs": 0.758542,
+          "ok": true
+        },
+        {
+          "i": 10,
+          "totalMs": 0.6885,
+          "ttfbMs": 0.671,
+          "ok": true
+        },
+        {
+          "i": 11,
+          "totalMs": 0.686875,
+          "ttfbMs": 0.674042,
+          "ok": true
+        },
+        {
+          "i": 12,
+          "totalMs": 0.688792,
+          "ttfbMs": 0.673417,
+          "ok": true
+        },
+        {
+          "i": 13,
+          "totalMs": 0.820375,
+          "ttfbMs": 0.80875,
+          "ok": true
+        },
+        {
+          "i": 14,
+          "totalMs": 0.846917,
+          "ttfbMs": 0.827875,
+          "ok": true
+        },
+        {
+          "i": 15,
+          "totalMs": 1.344583,
+          "ttfbMs": 1.323916,
+          "ok": true
+        },
+        {
+          "i": 16,
+          "totalMs": 1.247166,
+          "ttfbMs": 1.213291,
+          "ok": true
+        },
+        {
+          "i": 17,
+          "totalMs": 0.741125,
+          "ttfbMs": 0.725709,
+          "ok": true
+        },
+        {
+          "i": 18,
+          "totalMs": 0.768792,
+          "ttfbMs": 0.748042,
+          "ok": true
+        },
+        {
+          "i": 19,
+          "totalMs": 0.74425,
+          "ttfbMs": 0.733541,
+          "ok": true
+        },
+        {
+          "i": 20,
+          "totalMs": 0.816334,
+          "ttfbMs": 0.800709,
+          "ok": true
+        },
+        {
+          "i": 21,
+          "totalMs": 0.736334,
+          "ttfbMs": 0.72225,
+          "ok": true
+        },
+        {
+          "i": 22,
+          "totalMs": 0.731959,
+          "ttfbMs": 0.7125,
+          "ok": true
+        },
+        {
+          "i": 23,
+          "totalMs": 0.752167,
+          "ttfbMs": 0.741542,
+          "ok": true
+        },
+        {
+          "i": 24,
+          "totalMs": 0.991542,
+          "ttfbMs": 0.974208,
+          "ok": true
+        },
+        {
+          "i": 25,
+          "totalMs": 0.76125,
+          "ttfbMs": 0.740667,
+          "ok": true
+        },
+        {
+          "i": 26,
+          "totalMs": 1.328875,
+          "ttfbMs": 1.295084,
+          "ok": true
+        },
+        {
+          "i": 27,
+          "totalMs": 0.745375,
+          "ttfbMs": 0.729875,
+          "ok": true
+        },
+        {
+          "i": 28,
+          "totalMs": 0.749875,
+          "ttfbMs": 0.734,
+          "ok": true
+        },
+        {
+          "i": 29,
+          "totalMs": 0.76475,
+          "ttfbMs": 0.751416,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "protocol": "h2",
+      "negotiated": "HTTP/2.0",
+      "fallbackCount": 0,
+      "samples": 30,
+      "success": 30,
+      "failed": 0,
+      "connect": {
+        "n": 30,
+        "min": 0.06625,
+        "max": 0.144458,
+        "mean": 0.09684576666666667,
+        "median": 0.0967915,
+        "stddev": 0.016574405432064124,
+        "p50": 0.0967915,
+        "p90": 0.1134797,
+        "p95": 0.115591,
+        "p99": null
+      },
+      "tls": {
+        "n": 30,
+        "min": 0.541667,
+        "max": 1.0875,
+        "mean": 0.5856251,
+        "median": 0.567542,
+        "stddev": 0.09645595546667739,
+        "p50": 0.567542,
+        "p90": 0.5923752999999999,
+        "p95": 0.61169565,
+        "p99": null
+      },
+      "ttfb": {
+        "n": 30,
+        "min": 0.748958,
+        "max": 1.354458,
+        "mean": 0.8478931333333333,
+        "median": 0.8230204999999999,
+        "stddev": 0.12023658618588927,
+        "p50": 0.8230204999999999,
+        "p90": 0.9264336,
+        "p95": 1.0414036499999997,
+        "p99": null
+      },
+      "total": {
+        "n": 30,
+        "min": 0.763666,
+        "max": 1.379791,
+        "mean": 0.8676695333333334,
+        "median": 0.844063,
+        "stddev": 0.12221220440092442,
+        "p50": 0.844063,
+        "p90": 0.9396542,
+        "p95": 1.0549895499999997,
+        "p99": null
+      },
+      "throughputBps": 9320814.65801265,
+      "requestsPerSec": 1137.794758058185,
+      "bytes": 30720,
+      "reusedConnections": 0,
+      "cpuMs": 32.585,
+      "memBytes": 5320952,
+      "raw": [
+        {
+          "i": 0,
+          "totalMs": 0.867625,
+          "ttfbMs": 0.85025,
+          "ok": true
+        },
+        {
+          "i": 1,
+          "totalMs": 0.9135,
+          "ttfbMs": 0.852167,
+          "ok": true
+        },
+        {
+          "i": 2,
+          "totalMs": 0.810792,
+          "ttfbMs": 0.794709,
+          "ok": true
+        },
+        {
+          "i": 3,
+          "totalMs": 0.848458,
+          "ttfbMs": 0.835167,
+          "ok": true
+        },
+        {
+          "i": 4,
+          "totalMs": 0.910792,
+          "ttfbMs": 0.88025,
+          "ok": true
+        },
+        {
+          "i": 5,
+          "totalMs": 0.845667,
+          "ttfbMs": 0.827958,
+          "ok": true
+        },
+        {
+          "i": 6,
+          "totalMs": 0.763666,
+          "ttfbMs": 0.748958,
+          "ok": true
+        },
+        {
+          "i": 7,
+          "totalMs": 0.882084,
+          "ttfbMs": 0.877709,
+          "ok": true
+        },
+        {
+          "i": 8,
+          "totalMs": 0.805875,
+          "ttfbMs": 0.793708,
+          "ok": true
+        },
+        {
+          "i": 9,
+          "totalMs": 0.841041,
+          "ttfbMs": 0.821166,
+          "ok": true
+        },
+        {
+          "i": 10,
+          "totalMs": 0.805959,
+          "ttfbMs": 0.790709,
+          "ok": true
+        },
+        {
+          "i": 11,
+          "totalMs": 0.774875,
+          "ttfbMs": 0.761625,
+          "ok": true
+        },
+        {
+          "i": 12,
+          "totalMs": 0.886125,
+          "ttfbMs": 0.869334,
+          "ok": true
+        },
+        {
+          "i": 13,
+          "totalMs": 0.787584,
+          "ttfbMs": 0.770667,
+          "ok": true
+        },
+        {
+          "i": 14,
+          "totalMs": 0.93775,
+          "ttfbMs": 0.924542,
+          "ok": true
+        },
+        {
+          "i": 15,
+          "totalMs": 0.850917,
+          "ttfbMs": 0.8355,
+          "ok": true
+        },
+        {
+          "i": 16,
+          "totalMs": 0.905042,
+          "ttfbMs": 0.859792,
+          "ok": true
+        },
+        {
+          "i": 17,
+          "totalMs": 0.767208,
+          "ttfbMs": 0.757583,
+          "ok": true
+        },
+        {
+          "i": 18,
+          "totalMs": 1.379791,
+          "ttfbMs": 1.354458,
+          "ok": true
+        },
+        {
+          "i": 19,
+          "totalMs": 0.8725,
+          "ttfbMs": 0.82,
+          "ok": true
+        },
+        {
+          "i": 20,
+          "totalMs": 0.808084,
+          "ttfbMs": 0.793209,
+          "ok": true
+        },
+        {
+          "i": 21,
+          "totalMs": 0.85175,
+          "ttfbMs": 0.827208,
+          "ok": true
+        },
+        {
+          "i": 22,
+          "totalMs": 0.820708,
+          "ttfbMs": 0.79625,
+          "ok": true
+        },
+        {
+          "i": 23,
+          "totalMs": 0.770791,
+          "ttfbMs": 0.769583,
+          "ok": true
+        },
+        {
+          "i": 24,
+          "totalMs": 0.791417,
+          "ttfbMs": 0.768625,
+          "ok": true
+        },
+        {
+          "i": 25,
+          "totalMs": 0.956792,
+          "ttfbMs": 0.943458,
+          "ok": true
+        },
+        {
+          "i": 26,
+          "totalMs": 1.135333,
+          "ttfbMs": 1.121541,
+          "ok": true
+        },
+        {
+          "i": 27,
+          "totalMs": 0.807334,
+          "ttfbMs": 0.790584,
+          "ok": true
+        },
+        {
+          "i": 28,
+          "totalMs": 0.788167,
+          "ttfbMs": 0.775209,
+          "ok": true
+        },
+        {
+          "i": 29,
+          "totalMs": 0.842459,
+          "ttfbMs": 0.824875,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "protocol": "h3",
+      "negotiated": "HTTP/3.0",
+      "fallbackCount": 0,
+      "samples": 30,
+      "success": 30,
+      "failed": 0,
+      "connect": {
+        "n": 30,
+        "min": 0.717667,
+        "max": 1.722875,
+        "mean": 0.8594362000000001,
+        "median": 0.7978335,
+        "stddev": 0.2054061335902858,
+        "p50": 0.7978335,
+        "p90": 1.0377581000000002,
+        "p95": 1.2108940499999998,
+        "p99": null
+      },
+      "tls": {
+        "n": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "stddev": null,
+        "p50": null,
+        "p90": null,
+        "p95": null,
+        "p99": null
+      },
+      "ttfb": {
+        "n": 30,
+        "min": 0.867167,
+        "max": 1.991041,
+        "mean": 1.086,
+        "median": 0.976396,
+        "stddev": 0.27772601323656354,
+        "p50": 0.976396,
+        "p90": 1.4553375,
+        "p95": 1.6572418499999995,
+        "p99": null
+      },
+      "total": {
+        "n": 30,
+        "min": 0.869959,
+        "max": 1.996791,
+        "mean": 1.0900360666666664,
+        "median": 0.980604,
+        "stddev": 0.2789357860026066,
+        "p50": 0.980604,
+        "p90": 1.4585875,
+        "p95": 1.6650086999999993,
+        "p99": null
+      },
+      "throughputBps": 7255317.902104282,
+      "requestsPerSec": 885.6589235967141,
+      "bytes": 30720,
+      "reusedConnections": 0,
+      "cpuMs": 54.035,
+      "memBytes": 8540568,
+      "raw": [
+        {
+          "i": 0,
+          "totalMs": 0.998125,
+          "ttfbMs": 0.994375,
+          "ok": true
+        },
+        {
+          "i": 1,
+          "totalMs": 0.973292,
+          "ttfbMs": 0.970958,
+          "ok": true
+        },
+        {
+          "i": 2,
+          "totalMs": 1.141375,
+          "ttfbMs": 1.138584,
+          "ok": true
+        },
+        {
+          "i": 3,
+          "totalMs": 1.4605,
+          "ttfbMs": 1.456125,
+          "ok": true
+        },
+        {
+          "i": 4,
+          "totalMs": 1.832334,
+          "ttfbMs": 1.821792,
+          "ok": true
+        },
+        {
+          "i": 5,
+          "totalMs": 1.290667,
+          "ttfbMs": 1.284292,
+          "ok": true
+        },
+        {
+          "i": 6,
+          "totalMs": 1.041458,
+          "ttfbMs": 1.037333,
+          "ok": true
+        },
+        {
+          "i": 7,
+          "totalMs": 0.964583,
+          "ttfbMs": 0.961375,
+          "ok": true
+        },
+        {
+          "i": 8,
+          "totalMs": 0.903833,
+          "ttfbMs": 0.901875,
+          "ok": true
+        },
+        {
+          "i": 9,
+          "totalMs": 0.90075,
+          "ttfbMs": 0.89725,
+          "ok": true
+        },
+        {
+          "i": 10,
+          "totalMs": 1.174458,
+          "ttfbMs": 1.169208,
+          "ok": true
+        },
+        {
+          "i": 11,
+          "totalMs": 0.893375,
+          "ttfbMs": 0.888625,
+          "ok": true
+        },
+        {
+          "i": 12,
+          "totalMs": 0.917875,
+          "ttfbMs": 0.915,
+          "ok": true
+        },
+        {
+          "i": 13,
+          "totalMs": 0.879,
+          "ttfbMs": 0.877375,
+          "ok": true
+        },
+        {
+          "i": 14,
+          "totalMs": 0.952333,
+          "ttfbMs": 0.948708,
+          "ok": true
+        },
+        {
+          "i": 15,
+          "totalMs": 1.996791,
+          "ttfbMs": 1.991041,
+          "ok": true
+        },
+        {
+          "i": 16,
+          "totalMs": 0.978833,
+          "ttfbMs": 0.975958,
+          "ok": true
+        },
+        {
+          "i": 17,
+          "totalMs": 0.889042,
+          "ttfbMs": 0.886333,
+          "ok": true
+        },
+        {
+          "i": 18,
+          "totalMs": 1.069625,
+          "ttfbMs": 1.059959,
+          "ok": true
+        },
+        {
+          "i": 19,
+          "totalMs": 1.200625,
+          "ttfbMs": 1.197833,
+          "ok": true
+        },
+        {
+          "i": 20,
+          "totalMs": 1.269916,
+          "ttfbMs": 1.26275,
+          "ok": true
+        },
+        {
+          "i": 21,
+          "totalMs": 1.458375,
+          "ttfbMs": 1.45525,
+          "ok": true
+        },
+        {
+          "i": 22,
+          "totalMs": 0.993,
+          "ttfbMs": 0.989417,
+          "ok": true
+        },
+        {
+          "i": 23,
+          "totalMs": 0.911875,
+          "ttfbMs": 0.908625,
+          "ok": true
+        },
+        {
+          "i": 24,
+          "totalMs": 0.982375,
+          "ttfbMs": 0.976834,
+          "ok": true
+        },
+        {
+          "i": 25,
+          "totalMs": 0.877667,
+          "ttfbMs": 0.875667,
+          "ok": true
+        },
+        {
+          "i": 26,
+          "totalMs": 0.897708,
+          "ttfbMs": 0.894708,
+          "ok": true
+        },
+        {
+          "i": 27,
+          "totalMs": 1.082666,
+          "ttfbMs": 1.080625,
+          "ok": true
+        },
+        {
+          "i": 28,
+          "totalMs": 0.898667,
+          "ttfbMs": 0.894958,
+          "ok": true
+        },
+        {
+          "i": 29,
+          "totalMs": 0.869959,
+          "ttfbMs": 0.867167,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "timings use a monotonic clock; ttfbMs = request start to response headers; h3 connectMs is the full QUIC handshake (transport+TLS)",
+    "cpuMs and memBytes are client-process CPU time and bytes allocated while that protocol ran (includes ProtocolX overhead)",
+    "execution order: alternate",
+    "network: loopback in-process endpoint (no impairment). Use a network profile in the Full Lab for impaired conditions."
+  ],
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

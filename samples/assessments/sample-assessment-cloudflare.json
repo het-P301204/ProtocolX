@@ -1,0 +1,517 @@
+{
+  "id": "sample-assessment-cloudflare",
+  "target": "https://cloudflare.com",
+  "host": "cloudflare.com",
+  "startedAt": "2026-12-08T19:39:40.100475Z",
+  "durationMs": 514.843,
+  "scannerVersion": "protocolx-scanner/1.0",
+  "dns": {
+    "a": [
+      "104.16.133.229",
+      "104.16.132.229"
+    ],
+    "aaaa": [
+      "2606:4700::6810:85e5",
+      "2606:4700::6810:84e5"
+    ],
+    "cname": null,
+    "https": [
+      {
+        "priority": 1,
+        "target": ".",
+        "alpn": [
+          "h3",
+          "h2"
+        ],
+        "hasECH": false,
+        "echConfigBytes": null,
+        "ipv4hint": [
+          "104.16.132.229",
+          "104.16.133.229"
+        ],
+        "ipv6hint": [
+          "2606:4700::6810:84e5",
+          "2606:4700::6810:85e5"
+        ],
+        "port": null,
+        "raw": "cloudflare.com.\t175\tIN\tHTTPS\t1 . alpn=\"h3,h2\" ipv4hint=\"104.16.132.229,104.16.133.229\" ipv6hint=\"2606:4700::6810:84e5,2606:4700::6810:85e5\""
+      }
+    ],
+    "resolver": "Cloudflare 1.1.1.1",
+    "durationMs": 25.181
+  },
+  "tls": {
+    "version": "TLS 1.3",
+    "cipherSuite": "TLS_AES_128_GCM_SHA256",
+    "alpn": "h2",
+    "group": "X25519MLKEM768",
+    "groupIsHybridPQ": true,
+    "serverName": "cloudflare.com",
+    "resumed": false,
+    "handshakeMs": 46.37,
+    "chain": [
+      {
+        "subject": "CN=cloudflare.com",
+        "issuer": "CN=WE1,O=Google Trust Services,C=US",
+        "serial": "385c2b2045c32937136c778fd85b1be6",
+        "notBefore": "2026-11-03T22:47:56Z",
+        "notAfter": "2027-02-01T23:47:08Z",
+        "daysRemaining": 55,
+        "sans": [
+          "cloudflare.com",
+          "ns.cloudflare.com",
+          "*.ns.cloudflare.com",
+          "*.secondary.cloudflare.com",
+          "secondary.cloudflare.com"
+        ],
+        "publicKeyAlgorithm": "ECDSA",
+        "publicKeyBits": 256,
+        "signatureAlgorithm": "ECDSA-SHA256",
+        "keyUsage": [
+          "digitalSignature"
+        ],
+        "extKeyUsage": [
+          "serverAuth"
+        ],
+        "isCA": false,
+        "pathLen": null,
+        "fingerprintSHA256": "8c52547fd86249987285f55d10a781c685d41dae1255f689c7530edcd89472d9",
+        "pem": "-----BEGIN CERTIFICATE-----\nMIID2TCCA3+gAwIBAgIQOFwrIEXDKTcTbHeP2Fsb5jAKBggqhkjOPQQDAjA7MQsw\nCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYD\nVQQDEwNXRTEwHhcNMjYxMTAzMjI0NzU2WhcNMjcwMjAxMjM0NzA4WjAZMRcwFQYD\nVQQDEw5jbG91ZGZsYXJlLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABGCW\nfh0zTwljxBbC1tpqp7F3dgPvwZiJ+xzoWKp/1+WXuOSdKEWP50Lipk+fIt3OcBV1\nzKCW/gpyS00KAdjCBIijggKFMIICgTAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAww\nCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUoZVD/4sKBjKiLNtA\njU31yQBeGYIwHwYDVR0jBBgwFoAUkHeSNWfE/6jMqeZ72YB5e8yT+TgwNQYIKwYB\nBQUHAQEEKTAnMCUGCCsGAQUFBzAChhlodHRwOi8vaS5wa2kuZ29vZy93ZTEuY3J0\nMHcGA1UdEQRwMG6CDmNsb3VkZmxhcmUuY29tghFucy5jbG91ZGZsYXJlLmNvbYIT\nKi5ucy5jbG91ZGZsYXJlLmNvbYIaKi5zZWNvbmRhcnkuY2xvdWRmbGFyZS5jb22C\nGHNlY29uZGFyeS5jbG91ZGZsYXJlLmNvbTATBgNVHSAEDDAKMAgGBmeBDAECATA2\nBgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29vZy93ZTEvQloxM0FVNnhU\nd00uY3JsMIIBDQYKKwYBBAHWeQIEAgSB/gSB+wD5AHYA7drrgVxjITRJtHvlB3kF\nq9DZMUfCesUUazvFjkPptscAAAGho8/23wAABAMARzBFAiB4ZR0uWSq0n2f2QnOx\ncPy1XPNrZzv0BfzjNz0+4TpJDAIhAKevbMoeGmTOum8UtBAk4N4Y6KWqVZXloAlj\nBMbZvr6uAH8AWW5sM4aUsllyolbIoOjdkEp26Ag92oc7AQg4KBQ87lkAAAGho8/6\n/AAIAAAFABvBsoUEAwBIMEYCIQCKTsDI3hjaqiOJTbcUJY180gBE4CgL+WFXEhAh\nSE7rNwIhAPAHsLGi6JM+wbuj/Tl7BJbeVhUb9i7A1KvB5wJTVek5MAoGCCqGSM49\nBAMCA0gAMEUCIQCXjl7s3cQUKcSTc1fqySObB8POHDI+QNxcYiuwVcrtIwIgZ+b1\nMhl1gkZDGUq3TZVGX1GqfqL3tj65q8Kfs6BO6tQ=\n-----END CERTIFICATE-----\n"
+      },
+      {
+        "subject": "CN=WE1,O=Google Trust Services,C=US",
+        "issuer": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+        "serial": "7ff31977972c224a76155d13b6d685e3",
+        "notBefore": "2023-12-13T09:00:00Z",
+        "notAfter": "2029-02-20T14:00:00Z",
+        "daysRemaining": 804,
+        "sans": [],
+        "publicKeyAlgorithm": "ECDSA",
+        "publicKeyBits": 256,
+        "signatureAlgorithm": "ECDSA-SHA384",
+        "keyUsage": [
+          "digitalSignature",
+          "keyCertSign",
+          "cRLSign"
+        ],
+        "extKeyUsage": [
+          "serverAuth",
+          "clientAuth"
+        ],
+        "isCA": true,
+        "pathLen": 0,
+        "fingerprintSHA256": "1dfc1605fbad358d8bc844f76d15203fac9ca5c1a79fd4857ffaf2864fbebf96",
+        "pem": "-----BEGIN CERTIFICATE-----\nMIICnzCCAiWgAwIBAgIQf/MZd5csIkp2FV0TttaF4zAKBggqhkjOPQQDAzBHMQsw\nCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0IFNlcnZpY2VzIExMQzEU\nMBIGA1UEAxMLR1RTIFJvb3QgUjQwHhcNMjMxMjEzMDkwMDAwWhcNMjkwMjIwMTQw\nMDAwWjA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZp\nY2VzMQwwCgYDVQQDEwNXRTEwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARvzTr+\nZ1dHTCEDhUDCR127WEcPQMFcF4XGGTfn1XzthkubgdnXGhOlCgP4mMTG6J7/EFmP\nLCaY9eYmJbsPAvpWo4H+MIH7MA4GA1UdDwEB/wQEAwIBhjAdBgNVHSUEFjAUBggr\nBgEFBQcDAQYIKwYBBQUHAwIwEgYDVR0TAQH/BAgwBgEB/wIBADAdBgNVHQ4EFgQU\nkHeSNWfE/6jMqeZ72YB5e8yT+TgwHwYDVR0jBBgwFoAUgEzW63T/STaj1dj8tT7F\navCUHYwwNAYIKwYBBQUHAQEEKDAmMCQGCCsGAQUFBzAChhhodHRwOi8vaS5wa2ku\nZ29vZy9yNC5jcnQwKwYDVR0fBCQwIjAgoB6gHIYaaHR0cDovL2MucGtpLmdvb2cv\nci9yNC5jcmwwEwYDVR0gBAwwCjAIBgZngQwBAgEwCgYIKoZIzj0EAwMDaAAwZQIx\nAOcCq1HW90OVznX+0RGU1cxAQXomvtgM8zItPZCuFQ8jSBJSjz5keROv9aYsAm5V\nsQIwJonMaAFi54mrfhfoFNZEfuNMSQ6/bIBiNLiyoX46FohQvKeIoJ99cx7sUkFN\n7uJW\n-----END CERTIFICATE-----\n"
+      },
+      {
+        "subject": "CN=GTS Root R4,O=Google Trust Services LLC,C=US",
+        "issuer": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+        "serial": "7fe530bf331343bedd821610493d8a1b",
+        "notBefore": "2023-11-15T03:43:21Z",
+        "notAfter": "2028-01-28T00:00:42Z",
+        "daysRemaining": 415,
+        "sans": [],
+        "publicKeyAlgorithm": "ECDSA",
+        "publicKeyBits": 384,
+        "signatureAlgorithm": "SHA256-RSA",
+        "keyUsage": [
+          "digitalSignature",
+          "keyCertSign",
+          "cRLSign"
+        ],
+        "extKeyUsage": [
+          "serverAuth",
+          "clientAuth"
+        ],
+        "isCA": true,
+        "pathLen": null,
+        "fingerprintSHA256": "76b27b80a58027dc3cf1da68dac17010ed93997d0b603e2fadbe85012493b5a7",
+        "pem": "-----BEGIN CERTIFICATE-----\nMIIDejCCAmKgAwIBAgIQf+UwvzMTQ77dghYQST2KGzANBgkqhkiG9w0BAQsFADBX\nMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEQMA4GA1UE\nCxMHUm9vdCBDQTEbMBkGA1UEAxMSR2xvYmFsU2lnbiBSb290IENBMB4XDTIzMTEx\nNTAzNDMyMVoXDTI4MDEyODAwMDA0MlowRzELMAkGA1UEBhMCVVMxIjAgBgNVBAoT\nGUdvb2dsZSBUcnVzdCBTZXJ2aWNlcyBMTEMxFDASBgNVBAMTC0dUUyBSb290IFI0\nMHYwEAYHKoZIzj0CAQYFK4EEACIDYgAE83Rzp2iLYK5DuDXFgTB7S0md+8Fhzube\nRr1r1WEYNa5A3XP3iZEwWus87oV8okB2O6nGuEfYKueSkWpz6bFyOZ8pn6KY019e\nWIZlD6GEZQbR3IvJx3PIjGov5cSr0R2Ko4H/MIH8MA4GA1UdDwEB/wQEAwIBhjAd\nBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDwYDVR0TAQH/BAUwAwEB/zAd\nBgNVHQ4EFgQUgEzW63T/STaj1dj8tT7FavCUHYwwHwYDVR0jBBgwFoAUYHtmGkUN\nl8qJUC99BM00qP/8/UswNgYIKwYBBQUHAQEEKjAoMCYGCCsGAQUFBzAChhpodHRw\nOi8vaS5wa2kuZ29vZy9nc3IxLmNydDAtBgNVHR8EJjAkMCKgIKAehhxodHRwOi8v\nYy5wa2kuZ29vZy9yL2dzcjEuY3JsMBMGA1UdIAQMMAowCAYGZ4EMAQIBMA0GCSqG\nSIb3DQEBCwUAA4IBAQAYQrsPBtYDh5bjP2OBDwmkoWhIDDkic574y04tfzHpn+cJ\nodI2D4SseesQ6bDrarZ7C30ddLibZatoKiws3UL9xnELz4ct92vID24FfVbiI1hY\n+SW6FoVHkNeWIP0GCbaM4C6uVdF5dTUsMVs/ZbzNnIdCp5Gxmx5ejvEau8otR/Cs\nkGN+hr/W5GvT1tMBjgWKZ1i4//emhA1JG1BbPzoLJQvyEotc03lXjTaCzv8mEbep\n8RqZ7a2CPsgRbuvTPBwcOMBBmuFeU88+FSBX6+7iP0il8b4Z0QFqIwwMHfs/L6K1\nvepuoxtGzi4CZ68zJpiq1UvSqTbFJjtbD4seiMHl\n-----END CERTIFICATE-----\n"
+      }
+    ],
+    "verified": true,
+    "ocspStapled": false,
+    "sctCount": 2,
+    "supportedVersions": [
+      {
+        "version": "TLS 1.3",
+        "supported": true
+      },
+      {
+        "version": "TLS 1.2",
+        "supported": true
+      },
+      {
+        "version": "TLS 1.1",
+        "supported": true
+      },
+      {
+        "version": "TLS 1.0",
+        "supported": true
+      }
+    ],
+    "method": "Go crypto/tls client handshake (TLS 1.2\u20131.3, ALPN h2,http/1.1), single connection per tested version",
+    "observedAt": "2026-12-08T19:39:40.100611Z",
+    "confidence": "high",
+    "limitations": [
+      "Cipher suite and group support beyond what was negotiated is not enumerated (low-impact policy).",
+      "Revocation status is not checked; only OCSP stapling presence is reported."
+    ],
+    "remoteAddr": "104.16.133.229:443"
+  },
+  "http": {
+    "h1": {
+      "status": "negotiated",
+      "negotiated": "HTTP/1.1",
+      "statusCode": 403,
+      "connectMs": 28.597542,
+      "tlsMs": 46.251959,
+      "ttfbMs": 106.813416,
+      "totalMs": 106.964041
+    },
+    "h2": {
+      "status": "negotiated",
+      "negotiated": "HTTP/2.0",
+      "statusCode": 301,
+      "connectMs": 19.256125,
+      "tlsMs": 49.598333,
+      "ttfbMs": 93.758084,
+      "totalMs": 93.865334
+    },
+    "h3": {
+      "status": "negotiated",
+      "negotiated": "HTTP/3.0",
+      "statusCode": 301,
+      "connectMs": 48.360666,
+      "tlsMs": null,
+      "ttfbMs": 84.608833,
+      "totalMs": 84.617417,
+      "state": "negotiated",
+      "advertised": true,
+      "quicVersion": "QUIC v1 (RFC 9000)",
+      "handshakeMs": 48.360666
+    }
+  },
+  "altSvc": "h3=\":443\"; ma=86400",
+  "headers": {
+    "observed": true,
+    "hsts": {
+      "present": true,
+      "maxAge": 15780000,
+      "includeSubDomains": true,
+      "preload": false
+    },
+    "csp": false,
+    "xContentTypeOptions": false,
+    "xFrameOptions": false,
+    "referrerPolicy": false,
+    "permissionsPolicy": false,
+    "raw": {
+      "Alt-Svc": "h3=\":443\"; ma=86400",
+      "Server": "cloudflare",
+      "Strict-Transport-Security": "max-age=15780000; includeSubDomains"
+    }
+  },
+  "ech": {
+    "configPresent": false,
+    "source": null,
+    "publicName": null,
+    "configs": null,
+    "state": "not_discovered",
+    "note": "No ECH configuration found in HTTPS/SVCB records. DNS discovery is separate from TLS ECH acceptance."
+  },
+  "pq": {
+    "offered": [
+      "X25519MLKEM768",
+      "SecP256r1MLKEM768",
+      "SecP384r1MLKEM1024"
+    ],
+    "negotiated": "X25519MLKEM768",
+    "state": "hybrid_confirmed",
+    "tlsVersion": "TLS 1.3",
+    "certificateAlgorithm": "ECDSA-SHA256",
+    "note": "The server completed a TLS 1.3 handshake using a hybrid ML-KEM key exchange. Authentication still uses the classical certificate signature, so the connection is not end-to-end quantum-safe."
+  },
+  "findings": [
+    {
+      "id": "TLS-LEGACY-VERSION-cloudflare_com-1",
+      "assetTarget": "cloudflare.com",
+      "title": "Obsolete TLS versions accepted",
+      "observation": "The server completed handshakes using TLS 1.1 and TLS 1.0.",
+      "testMethod": "Version-pinned TLS handshakes (one per version)",
+      "evidence": "TLS 1.1, TLS 1.0 handshake completed",
+      "expected": "Only TLS 1.2 and TLS 1.3",
+      "actual": "Accepts TLS 1.1, TLS 1.0",
+      "securityImpact": "Older protocol versions lack modern protections and are deprecated by RFC 8996.",
+      "businessImplications": "May conflict with security baselines and payment-card requirements.",
+      "severity": "medium",
+      "confidence": "high",
+      "category": "security",
+      "standards": [
+        "RFC 8996",
+        "NIST SP 800-52 Rev. 2"
+      ],
+      "controls": [
+        "ISO27001:A.8.24",
+        "ISO27001:A.8.9",
+        "SP800-52r2:3.1",
+        "PCI:4.2.1",
+        "CIS:4.1"
+      ],
+      "recommendation": "Disable TLS 1.0 and 1.1.",
+      "verification": "TLS Inspector shows TLS 1.0/1.1 unsupported.",
+      "limitations": "External single-vantage observation; edge (CDN) configuration may differ from origin.",
+      "timestamp": "2026-12-08T19:39:40.615319Z",
+      "rule": "TLS-LEGACY-VERSION"
+    },
+    {
+      "id": "HEADER-NOSNIFF-MISSING-cloudflare_com-2",
+      "assetTarget": "cloudflare.com",
+      "title": "X-Content-Type-Options: nosniff not set",
+      "observation": "The response lacks X-Content-Type-Options: nosniff.",
+      "testMethod": "HTTPS GET response headers",
+      "evidence": "absent",
+      "expected": "nosniff",
+      "actual": "absent",
+      "securityImpact": "Browsers may MIME-sniff content.",
+      "businessImplications": "Minor hardening gap.",
+      "severity": "low",
+      "confidence": "medium",
+      "category": "security",
+      "standards": [],
+      "controls": [
+        "ISO27001:A.8.26"
+      ],
+      "recommendation": "Add X-Content-Type-Options: nosniff.",
+      "verification": "HTTP Inspector.",
+      "limitations": "External single-vantage observation; edge (CDN) configuration may differ from origin.",
+      "timestamp": "2026-12-08T19:39:40.615319Z",
+      "rule": "HEADER-NOSNIFF-MISSING"
+    },
+    {
+      "id": "HEADER-CSP-MISSING-cloudflare_com-3",
+      "assetTarget": "cloudflare.com",
+      "title": "No Content-Security-Policy on the probed URL",
+      "observation": "The probed response had no CSP header (redirects commonly omit it).",
+      "testMethod": "HTTPS GET response headers",
+      "evidence": "absent",
+      "expected": "A CSP appropriate to the application",
+      "actual": "absent",
+      "securityImpact": "Reduced defence-in-depth against injection.",
+      "businessImplications": "Context dependent.",
+      "severity": "informational",
+      "confidence": "low",
+      "category": "security",
+      "standards": [],
+      "controls": [
+        "ISO27001:A.8.26"
+      ],
+      "recommendation": "Define a CSP for HTML responses.",
+      "verification": "HTTP Inspector on an HTML page.",
+      "limitations": "External single-vantage observation; edge (CDN) configuration may differ from origin.",
+      "timestamp": "2026-12-08T19:39:40.615319Z",
+      "rule": "HEADER-CSP-MISSING"
+    },
+    {
+      "id": "OCSP-NOT-STAPLED-cloudflare_com-4",
+      "assetTarget": "cloudflare.com",
+      "title": "OCSP response not stapled",
+      "observation": "The server did not staple an OCSP response.",
+      "testMethod": "TLS handshake",
+      "evidence": "no stapled response",
+      "expected": "Optional: stapled OCSP",
+      "actual": "none",
+      "securityImpact": "Clients may need to contact the CA for revocation status.",
+      "businessImplications": "Minor privacy/performance effect.",
+      "severity": "informational",
+      "confidence": "high",
+      "category": "security",
+      "standards": [],
+      "controls": [
+        "ISO27001:A.8.9"
+      ],
+      "recommendation": "Enable OCSP stapling if your CA still provides OCSP.",
+      "verification": "TLS Inspector.",
+      "limitations": "External single-vantage observation; edge (CDN) configuration may differ from origin.",
+      "timestamp": "2026-12-08T19:39:40.615319Z",
+      "rule": "OCSP-NOT-STAPLED"
+    },
+    {
+      "id": "ECH-NOT-PUBLISHED-cloudflare_com-5",
+      "assetTarget": "cloudflare.com",
+      "title": "No ECH configuration published",
+      "observation": "HTTPS/SVCB records do not contain an ECH configuration.",
+      "testMethod": "DNS HTTPS record lookup",
+      "evidence": "no ech parameter",
+      "expected": "Optional: ECH configuration published",
+      "actual": "absent",
+      "securityImpact": "The intended hostname is visible in plaintext SNI to on-path observers.",
+      "businessImplications": "Not a compliance failure; a privacy enhancement.",
+      "severity": "informational",
+      "confidence": "medium",
+      "category": "privacy",
+      "standards": [
+        "RFC 9849",
+        "RFC 9848"
+      ],
+      "controls": [
+        "ISO27001:A.8.20"
+      ],
+      "recommendation": "If your provider supports ECH, enable it.",
+      "verification": "DNS Security Centre.",
+      "limitations": "External single-vantage observation; edge (CDN) configuration may differ from origin.",
+      "timestamp": "2026-12-08T19:39:40.615319Z",
+      "rule": "ECH-NOT-PUBLISHED"
+    }
+  ],
+  "scores": {
+    "transportSecurity": {
+      "value": 75,
+      "coverage": 1,
+      "confidence": "high",
+      "methodologyVersion": "protocolx-scoring/1.0",
+      "criteria": [
+        {
+          "id": "tls_config",
+          "name": "TLS configuration",
+          "weight": 30,
+          "points": 15,
+          "maxPoints": 30,
+          "assessed": true,
+          "evidence": "2 of 4 tested versions configured as recommended"
+        },
+        {
+          "id": "cert_validation",
+          "name": "Certificate validation",
+          "weight": 25,
+          "points": 25,
+          "maxPoints": 25,
+          "assessed": true,
+          "evidence": "verified=true"
+        },
+        {
+          "id": "crypto",
+          "name": "Secure cryptographic configuration",
+          "weight": 20,
+          "points": 20,
+          "maxPoints": 20,
+          "assessed": true,
+          "evidence": "TLS_AES_128_GCM_SHA256"
+        },
+        {
+          "id": "https_enforcement",
+          "name": "HTTPS enforcement indicators",
+          "weight": 15,
+          "points": 15,
+          "maxPoints": 15,
+          "assessed": true,
+          "evidence": "present=true"
+        },
+        {
+          "id": "supporting",
+          "name": "Supporting security controls",
+          "weight": 10,
+          "points": 0,
+          "maxPoints": 10,
+          "assessed": true,
+          "evidence": "0 of 3 supporting headers"
+        }
+      ]
+    },
+    "modernisation": {
+      "value": 100,
+      "coverage": 1,
+      "confidence": "high",
+      "methodologyVersion": "protocolx-scoring/1.0",
+      "criteria": [
+        {
+          "id": "modern_http",
+          "name": "Modern HTTP protocol support",
+          "weight": 30,
+          "points": 30,
+          "maxPoints": 30,
+          "assessed": true,
+          "evidence": "h2=negotiated"
+        },
+        {
+          "id": "modern_tls",
+          "name": "Modern TLS capability",
+          "weight": 25,
+          "points": 25,
+          "maxPoints": 25,
+          "assessed": true,
+          "evidence": "negotiated TLS 1.3"
+        },
+        {
+          "id": "quic_h3",
+          "name": "QUIC and HTTP/3 interoperability",
+          "weight": 25,
+          "points": 25,
+          "maxPoints": 25,
+          "assessed": true,
+          "evidence": "h3 state negotiated"
+        },
+        {
+          "id": "pq_tls",
+          "name": "Hybrid PQ-TLS capability",
+          "weight": 20,
+          "points": 20,
+          "maxPoints": 20,
+          "assessed": true,
+          "evidence": "hybrid_confirmed"
+        }
+      ]
+    },
+    "privacy": {
+      "value": 53.333333333333336,
+      "coverage": 0.75,
+      "confidence": "medium",
+      "methodologyVersion": "protocolx-scoring/1.0",
+      "criteria": [
+        {
+          "id": "ech",
+          "name": "ECH capability and verified negotiation",
+          "weight": 35,
+          "points": 0,
+          "maxPoints": 35,
+          "assessed": true,
+          "evidence": "no ECH configuration published"
+        },
+        {
+          "id": "dns_transport",
+          "name": "Observed DNS transport protection",
+          "weight": 25,
+          "points": null,
+          "maxPoints": 25,
+          "assessed": false,
+          "evidence": "depends on the client and its resolver, not on the assessed website; not attributed to the target"
+        },
+        {
+          "id": "tls_privacy",
+          "name": "TLS privacy configuration",
+          "weight": 20,
+          "points": 20,
+          "maxPoints": 20,
+          "assessed": true,
+          "evidence": "TLS 1.3 encrypts the certificate and most handshake messages"
+        },
+        {
+          "id": "metadata",
+          "name": "Other metadata protection indicators",
+          "weight": 20,
+          "points": 20,
+          "maxPoints": 20,
+          "assessed": true,
+          "evidence": "HSTS includeSubDomains and HTTPS RR publication"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "A CDN or load balancer may terminate the observed connection; origin configuration may differ.",
+    "Results reflect one vantage point at one time; geography and configuration changes can alter them.",
+    "UDP may be blocked on the scanner's network, which would make HTTP/3 appear unavailable.",
+    "External, low-impact checks cannot establish internal or complete compliance."
+  ],
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

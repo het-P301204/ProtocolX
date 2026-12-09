@@ -1,0 +1,646 @@
+{
+  "id": "sample-migration-loopback",
+  "supported": true,
+  "migrated": true,
+  "newConnection": false,
+  "pathA": "127.0.0.1:53020",
+  "pathB": "127.0.0.1:50294",
+  "interruptionMs": 2.69,
+  "bytesBefore": 5783552,
+  "bytesAfter": 14401536,
+  "pathValidated": true,
+  "serverSawAddrs": [
+    "127.0.0.1:53020",
+    "127.0.0.1:50294"
+  ],
+  "events": [
+    {
+      "id": "q7",
+      "t": 0.194208,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 0,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "crypto",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "8e861059b811c88ac8abf088",
+      "detail": {
+        "datagram_payload_checksum": 1108792533
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q10",
+      "t": 0.2155,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 1,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "crypto",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "8e861059b811c88ac8abf088",
+      "detail": {
+        "datagram_payload_checksum": 2412024686
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q20",
+      "t": 0.682125,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 0,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto"
+      ],
+      "size": 1280,
+      "connectionId": "6fa4fe34",
+      "detail": {
+        "datagram_payload_checksum": 3860177026
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q24",
+      "t": 0.861583,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 1,
+      "packetType": "handshake",
+      "streamId": null,
+      "frames": [
+        "crypto"
+      ],
+      "size": 873,
+      "connectionId": "6fa4fe34",
+      "detail": {
+        "datagram_payload_checksum": 2847174677
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q28",
+      "t": 0.875583,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 2,
+      "packetType": "initial",
+      "streamId": null,
+      "frames": [
+        "ack"
+      ],
+      "size": 1099,
+      "connectionId": "511e3d88",
+      "detail": {
+        "datagram_payload_checksum": 684215971
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q29",
+      "t": 0.875792,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 3,
+      "packetType": "handshake",
+      "streamId": null,
+      "frames": [
+        "ack",
+        "crypto"
+      ],
+      "size": 79,
+      "connectionId": "511e3d88",
+      "detail": {
+        "datagram_payload_checksum": 684215971
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5759",
+      "t": 801.179667,
+      "protocol": "quic",
+      "type": "tuple_assigned",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "tuple_id": "1",
+        "tuple_local": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 50294
+          }
+        },
+        "tuple_remote": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 64113
+          }
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5760",
+      "t": 801.182708,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 1133,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "path_challenge"
+      ],
+      "size": 1200,
+      "connectionId": "85125879",
+      "detail": {
+        "path": "path_challenge",
+        "tuple": "1"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5772",
+      "t": 801.299,
+      "protocol": "quic",
+      "type": "packet_received",
+      "direction": "server_to_client",
+      "src": "server",
+      "dst": "client",
+      "packetNumber": 4264,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "path_response",
+        "path_challenge"
+      ],
+      "size": 1200,
+      "connectionId": "9ffb2049",
+      "detail": {
+        "path": "path_challenge",
+        "tuple": "1"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5773",
+      "t": 801.300708,
+      "protocol": "quic",
+      "type": "packet_sent",
+      "direction": "client_to_server",
+      "src": "client",
+      "dst": "server",
+      "packetNumber": 1135,
+      "packetType": "1RTT",
+      "streamId": null,
+      "frames": [
+        "path_response"
+      ],
+      "size": 1200,
+      "connectionId": "85125879",
+      "detail": {
+        "path": "path_response",
+        "tuple": "1"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5777",
+      "t": 801.366458,
+      "protocol": "quic",
+      "type": "tuple_assigned",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "tuple_id": "0",
+        "tuple_local": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 53020
+          }
+        },
+        "tuple_remote": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 64113
+          }
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q5778",
+      "t": 801.366792,
+      "protocol": "quic",
+      "type": "tuple_assigned",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "tuple_id": "",
+        "tuple_local": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 50294
+          }
+        },
+        "tuple_remote": {
+          "address_v4": {
+            "ip": "127.0.0.1",
+            "port": 64113
+          }
+        }
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    },
+    {
+      "id": "q19442",
+      "t": 2801.3857919999996,
+      "protocol": "quic",
+      "type": "connection_closed",
+      "direction": "local",
+      "packetNumber": null,
+      "packetType": null,
+      "streamId": null,
+      "frames": null,
+      "size": null,
+      "connectionId": null,
+      "detail": {
+        "application_error": "unknown",
+        "error_code": 0,
+        "initiator": "local",
+        "reason": "done"
+      },
+      "evidence": "qlog",
+      "confidence": "high",
+      "visibility": "client"
+    }
+  ],
+  "tcpComparison": {
+    "survived": false,
+    "reconnectMs": 0.712,
+    "note": "TCP connections are identified by their 4-tuple. After the path change the original connection could not continue; a new TCP+TLS connection was established (reconnectMs includes both handshakes)."
+  },
+  "evidence": "quic-go client qlog (PATH_CHALLENGE/PATH_RESPONSE frames), client byte counters and server-observed remote address",
+  "notes": [
+    "Core profile: path A and path B are two UDP sockets on loopback (different source ports), so the path change is a real client address change but not separate networks. The Full Lab uses separate veth networks and takes path A's link down."
+  ],
+  "throughput": [
+    {
+      "t": 0,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 50,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 100,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 150,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 200,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 250,
+      "bytes": 344064,
+      "path": "A"
+    },
+    {
+      "t": 300,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 350,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 400,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 450,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 500,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 550,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 600,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 650,
+      "bytes": 376832,
+      "path": "A"
+    },
+    {
+      "t": 700,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 750,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 800,
+      "bytes": 360448,
+      "path": "A"
+    },
+    {
+      "t": 850,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 900,
+      "bytes": 376832,
+      "path": "B"
+    },
+    {
+      "t": 950,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1000,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1050,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1100,
+      "bytes": 376832,
+      "path": "B"
+    },
+    {
+      "t": 1150,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1200,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1250,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1300,
+      "bytes": 376832,
+      "path": "B"
+    },
+    {
+      "t": 1350,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1400,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1450,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1500,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1550,
+      "bytes": 376832,
+      "path": "B"
+    },
+    {
+      "t": 1600,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1650,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1700,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1750,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1800,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1850,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 1900,
+      "bytes": 344064,
+      "path": "B"
+    },
+    {
+      "t": 1950,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2000,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2050,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2100,
+      "bytes": 344064,
+      "path": "B"
+    },
+    {
+      "t": 2150,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2200,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2250,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2300,
+      "bytes": 344064,
+      "path": "B"
+    },
+    {
+      "t": 2350,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2400,
+      "bytes": 351099,
+      "path": "B"
+    },
+    {
+      "t": 2450,
+      "bytes": 353413,
+      "path": "B"
+    },
+    {
+      "t": 2500,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2550,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2600,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2650,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2700,
+      "bytes": 344064,
+      "path": "B"
+    },
+    {
+      "t": 2750,
+      "bytes": 360448,
+      "path": "B"
+    },
+    {
+      "t": 2800,
+      "bytes": 16384,
+      "path": "B"
+    }
+  ],
+  "switchAtMs": 801.311,
+  "recordedWith": "ProtocolX 1.0.0 core profile (loopback lab endpoints), prerecorded sample"
+}

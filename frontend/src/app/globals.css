@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/*
+ * ProtocolX design tokens.
+ * Dark-first "instrument panel": graphite-violet surfaces, hairline borders,
+ * and a small set of protocol-coded signal colours. One accent (lattice violet)
+ * is reserved for QUIC / HTTP/3 and primary actions.
+ *
+ * Palette shared with LatticeZero (see LatticeZero docs/DESIGN.md §2):
+ * lattice violet #8B5CF6 / #A78BFA, qubit cyan #22D3EE, mint #3DDC97,
+ * amber #F5B544, rose #F47174, slate #8C8CA8.
+ */
+:root {
+  --bg: #09090f;
+  --bg-raised: #0e0e16;
+  --bg-sunken: #06060b;
+  --panel: #101018;
+  --panel-2: #171722;
+  --line: #262636;
+  --line-strong: #34344a;
+  --fg: #ececf4;
+  --fg-muted: #9a9ab2;
+  --fg-faint: #6e6e8a;
+
+  --accent: #a78bfa;
+  --accent-fg: #0f0f1a;
+  --accent-soft: rgba(167, 139, 250, 0.12);
+
+  --ok: #3ddc97;
+  --warn: #f5b544;
+  --bad: #f47174;
+  --info: #22d3ee;
+
+  /* protocol signal colours */
+  --p-tcp: #8c8ca8;
+  --p-tls: #22d3ee;
+  --p-quic: #8b5cf6;
+  --p-h1: #9a9ab2;
+  --p-h2: #60a5fa;
+  --p-h3: #8b5cf6;
+  --p-dns: #f5b544;
+  --p-ech: #3ddc97;
+  --p-app: #c4c4d6;
+
+  --grid: rgba(154, 154, 178, 0.06);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f6fa;
+  --bg-raised: #ffffff;
+  --bg-sunken: #ededf4;
+  --panel: #ffffff;
+  --panel-2: #f8f8fb;
+  --line: #e2e2ec;
+  --line-strong: #d2d2e0;
+  --fg: #0f0f1a;
+  --fg-muted: #5a5a70;
+  --fg-faint: #82829a;
+
+  --accent: #6d3be8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(109, 59, 232, 0.1);
+
+  --ok: #108a57;
+  --warn: #a86400;
+  --bad: #c4303a;
+  --info: #0b8fa8;
+
+  --p-tcp: #6e6e8a;
+  --p-tls: #0b8fa8;
+  --p-quic: #6d3be8;
+  --p-h1: #5a5a70;
+  --p-h2: #2563eb;
+  --p-h3: #6d3be8;
+  --p-dns: #a86400;
+  --p-ech: #108a57;
+  --p-app: #3a3a4e;
+
+  --grid: rgba(15, 15, 26, 0.05);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+  --color-p-tcp: var(--p-tcp);
+  --color-p-tls: var(--p-tls);
+  --color-p-quic: var(--p-quic);
+  --color-p-h1: var(--p-h1);
+  --color-p-h2: var(--p-h2);
+  --color-p-h3: var(--p-h3);
+  --color-p-dns: var(--p-dns);
+  --color-p-ech: var(--p-ech);
+  --color-p-app: var(--p-app);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-jetbrains);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* faint engineering grid used behind diagrams */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-background-color: var(--panel);
+  --xy-node-border: 1px solid var(--line-strong);
+  --xy-node-color: var(--fg);
+  --xy-edge-stroke: var(--line-strong);
+  --xy-controls-button-background-color: var(--panel);
+  --xy-controls-button-color: var(--fg);
+  --xy-controls-button-border-color: var(--line);
+  --xy-attribution-background-color: transparent;
+}

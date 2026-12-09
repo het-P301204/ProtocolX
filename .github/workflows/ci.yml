@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Go — vet, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: GOOS=darwin go vet ./...
+      - name: Tests (race detector)
+        run: go test -race -count=1 ./...
+      - run: CGO_ENABLED=0 go build -trimpath -o bin/ ./cmd/...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  frontend:
+    name: Web — lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Dependency audit (production, high+)
+        run: npm audit --omit=dev --audit-level=high
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest \
+            detect --source /repo --redact --no-banner --exit-code 1
+
+  containers:
+    name: Container images and compose profiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose profiles
+        run: |
+          for p in core lab demo; do docker compose --profile "$p" config --quiet; done
+          docker compose -f docker-compose.yml -f deploy/compose.lab-apparmor.yml --profile lab config --quiet
+      - name: Assert no privileged containers, host networking or Docker socket
+        run: |
+          cfg=$(docker compose --profile core --profile lab --profile demo config)
+          ! grep -E 'privileged: true|network_mode: host|docker\.sock' <<<"$cfg"
+      - run: docker build -f deploy/api/Dockerfile -t protocolx-api:ci .
+      - run: docker build -t protocolx-web:ci ./frontend
+      - name: Core profile boots and answers /api/health
+        run: |
+          docker compose --profile core up -d --build
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:8080/api/health && break; sleep 2; done
+          curl -fsS http://127.0.0.1:8080/api/capabilities | head -c 2000
+          curl -fsS -o /dev/null http://127.0.0.1:3000/
+      - name: Compose logs
+        if: always()
+        run: docker compose --profile core logs --tail 100; docker compose --profile core down -v
+
+  lab:
+    name: Full Lab smoke test (real Linux netns + netem)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load kernel modules
+        run: sudo modprobe sch_netem || true
+      - name: Lab smoke test
+        env:
+          # GitHub's Ubuntu runners confine containers with AppArmor's
+          # docker-default profile, which denies `ip netns add` bind mounts.
+          PX_SMOKE_APPARMOR_UNCONFINED: "1"
+        run: deploy/lab/smoke.sh
