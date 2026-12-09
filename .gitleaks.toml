@@ -1,0 +1,17 @@
+# gitleaks configuration: the default rules, plus one narrow allowlist.
+#
+# The recorded HTTP/3 handshake samples contain QUIC stateless_reset_token
+# transport parameters (RFC 9000 §10.3), copied from qlog. They are
+# per-connection values from finished loopback sessions against the lab test
+# server, not credentials, but the generic-api-key rule matches the field name.
+# Both conditions must hold, so any other secret in these files is still reported.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "QUIC stateless_reset_token values in recorded qlog samples"
+condition = "AND"
+paths = ['''^samples/sessions/[^/]+\.json$''']
+regexTarget = "match"
+regexes = ['''stateless_reset_token"\s*:\s*"[0-9a-f]+''']

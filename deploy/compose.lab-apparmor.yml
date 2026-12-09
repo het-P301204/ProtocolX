@@ -8,8 +8,11 @@
 # This removes AppArmor confinement from the lab worker ONLY. It does not make
 # the container privileged and does not add capabilities. Prefer a dedicated
 # Linux VM for the lab if you can; never use this on a shared host.
+#
+# Compose appends security_opt entries to the base file's list, so only the
+# AppArmor entry belongs here: "no-new-privileges:true" already comes from
+# docker-compose.yml, and repeating it makes Compose reject the duplicate.
 services:
   lab:
     security_opt:
-      - "no-new-privileges:true"
       - "apparmor=unconfined"
